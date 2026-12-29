@@ -219,6 +219,86 @@ body{overflow-wrap:break-word}
 @media(max-width:540px){.notice .wrap{gap:12px;min-height:40px}.notice #tryPhoto{margin-left:auto;min-height:40px}.notice a{margin-left:0}.pictureActions{display:grid;gap:8px}#frame{max-width:min(100%,32vh)}}
 @media(max-width:365px){.notice .wrap{gap:6px}.notice #tryPhoto .icon{display:none}.notice #hideNote{width:30px}}
 
+
+/* Telefonos ajánlatkérés */
+#quote .dialogBody{padding:32px}
+#quote .introForm{margin:13px 0 17px}
+#quote .fields{display:grid;grid-template-columns:1fr 1fr}
+#quote .actions{display:flex;gap:12px 22px;align-items:center}
+#quote .actions .cta{width:auto}
+#quote .actions .under{font-size:14px}
+#quote .actions .under:after{bottom:7px}
+#quote .direct{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-top:12px;min-height:44px;background:white;border:1px solid var(--rule);border-radius:5px;font-weight:600}
+#quote .direct .icon{color:var(--deep);width:17px}
+#quote .fields label{font-size:14px}
+#quote .fields span{font-size:12px}
+#quote .introForm a{white-space:nowrap}
+@media(max-width:540px){
+ #quote .dialogBody{padding:23px 20px 19px}
+ #quote .introForm{font-size:15px;margin:12px 0 16px}
+ #quote .fields{gap:10px}
+ #quote .fields label{white-space:nowrap;font-size:14px}
+ #quote .actions{margin-top:16px;justify-content:space-between;gap:6px}
+ #quote .actions .cta{padding:12px 14px;min-height:47px;font-size:15px;flex-grow:1}
+ #quote .actions .under{flex-grow:1;font-size:14px}
+ #quote .direct{margin-top:13px}
+ #quote textarea{min-height:90px;height:110px}
+ #quote label{margin:12px 0 4px;font-size:14px}
+ #quote input,#quote select,#quote textarea{padding-block:10px;padding-left:9px}
+}
+@media(max-width:370px){
+ #quote .dialogBody{padding-inline:15px}
+ #quote .actions .cta{padding-inline:8px;font-size:14px}
+ #quote .actions .under{font-size:13px}
+ #quote .fields label span{font-size:11.5px}
+}
+@media(max-height:710px) and (max-width:540px){
+ #quote .dialogBody{padding-block:20px 15px}
+ #quote .close{top:12px}
+ #quote .introForm{margin:9px 0 8px;line-height:1.35}
+ #quote textarea{height:94px}
+ #quote label{margin-top:10px}
+ #quote .actions,#quote .direct{margin-top:10px}
+}
+@media(max-height:580px){#quote{max-height:96dvh}#quote .dialogBody{padding-block:18px}}
+.illustration{touch-action:pan-y pinch-zoom}
+.readiness{border-top:1px solid var(--rule);margin-top:20px}
+.readiness summary{font-weight:600;list-style:none;cursor:pointer;font-size:16px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:16px;line-height:1.32}
+.readiness summary::-webkit-details-marker{display:none}
+.readiness summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--deep),var(--deep)) center/100% 2px no-repeat,linear-gradient(var(--deep),var(--deep)) center/2px 100% no-repeat}
+.readiness[open] summary::after{background-size:100% 2px,0 0}
+.readiness ul{padding:0 12px 6px 21px;margin:0;color:var(--text);font-size:16px;line-height:1.46}
+.readiness li+li{margin-top:10px}.readiness li::marker{color:var(--deep)}
+.detail .under{margin-top:5px;color:#a52d06}
+#reszlet{scroll-margin:88px 0}
+.illustration .expandPic,.heroPic .expandPic{
+ position:absolute;bottom:13px;right:13px;display:grid;place-items:center;min-height:44px;width:44px;color:white;background:#101b2aae;border:1px solid #ffffff42;backdrop-filter:blur(8px);border-radius:50%;cursor:zoom-in
+}
+.expandPic:hover{background:#101b2a}
+.illustration .expandPic svg,.heroPic .expandPic svg{width:20px;height:20px}
+#large{width:min(92vw,815px);max-height:95dvh;background:#101b29;border-radius:8px}
+#large::backdrop{background:#07101bee}
+#large .largeTop{display:flex;align-items:center;justify-content:space-between;min-height:57px;padding:5px 9px 5px 18px;font-size:17px;color:white;font-weight:600}
+#large .largeTop button{width:44px;height:44px;display:grid;place-items:center}
+#large .viewer{position:relative;overflow:hidden;aspect-ratio:1;width:min(100%,calc(95vh - 122px));width:min(100%,calc(95dvh - 122px));margin:auto;touch-action:pan-y pinch-zoom;outline:none}
+#large img{display:block;width:100%;height:100%;object-fit:contain}
+#large .viewer .photo{width:101.4%}
+#large .chooser{display:flex;justify-content:center;align-items:center;gap:0;min-height:56px;padding:3px 4px}
+#large .chooser button{display:grid;place-items:center;width:44px;height:44px}
+#large .chooser button::before{content:"";height:7px;width:7px;background:#a0a9b5;border-radius:50%}
+#large .chooser [aria-pressed=true]::before{width:20px;border-radius:10px;background:var(--accent)}
+@media(max-width:740px){.hero .expandPic,.illustration .expandPic{bottom:10px;right:10px}.detail h3{line-height:1.1}.detail p{line-height:1.48}.readiness{margin-top:15px}}
+@media(max-width:355px){.workhead h2{font-size:9.55vw}.head .call{margin-right:0}#large .chooser button{width:12vw}}
+@media(prefers-reduced-motion:no-preference){
+ .steps.inView article:not(:last-child)::after{content:"";display:block;position:absolute;left:8px;right:0;top:-2px;height:2px;background:var(--accent);transform-origin:left center;animation:drawpath .48s ease both;animation-delay:calc(.48s * var(--n,0))}
+ .steps.inView article::before{animation-delay:calc(.48s * var(--n,0));z-index:1}
+ .viewer.reveal{animation:appear .24s ease both}
+ @keyframes drawpath{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes appear{from{opacity:.55}to{opacity:1}}
+ @media(max-width:740px){.steps.inView article:not(:last-child)::after{left:-2px;right:auto;top:10px;width:2px;height:100%;transform-origin:top;animation-name:drawdown}}
+ @keyframes drawdown{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+
 </style>
 </head>
 <body id="eleje">
@@ -241,7 +321,7 @@ body{overflow-wrap:break-word}
 </div>
 <div aria-live="polite" id="intro">
 <h1 id="fo">Villanyszerelés<br><span id="line">az alapoktól</span><em>.</em></h1>
-<p id="lead">Új házat építesz, vagy a régit újítod fel? A mérőhelytől a konyhapult világításáig egy csapatra bízhatod az egészet.</p>
+<p id="lead">Új házat építesz, vagy a régit újítod fel? A mérőhelytől a konyhapult világításáig ugyanaz a csapat dolgozik az otthonodon.</p>
 </div>
 <div class="actions"><button type="button" class="cta" data-request="main">Ajánlatot kérek</button><a class="under" href="#munkak">Mit vállalunk?</a></div>
 </div>
@@ -259,32 +339,32 @@ body{overflow-wrap:break-word}
 <div id="reszlet" aria-live="polite" aria-atomic="true"><article id="tema0" class="service">
 <div class="illustration"><div class="photo p0" role="img" aria-label="Fehér fali kapcsoló egy világos konyha bejáratánál."></div></div>
 <div class="detail"><div class="eyebrow">Villanyszerelés</div><h3>Hol lesz a kávéfőző?</h3>
-<p>A konnektorok helyét a konyhatervhez igazítjuk. Megbeszéljük, honnan kapcsolnád a lámpát, és hol töltenéd este a telefonod.</p><p>Új építésnél és felújításnál mi végezzük a csövezést és a kábelezést, majd felszereljük a kapcsolókat, a konnektorokat és a lámpákat.</p><button class="under" type="button" data-request="0">Erről kérek ajánlatot</button></div>
+<p>A konyhaterv alapján együtt kijelöljük a konnektorok helyét. Így a kávéfőző és a kenyérpirító is oda kerülhet, ahol kézre esik.</p><p>Új építésnél és felújításnál mi végezzük a csövezést és a kábelezést, majd felszereljük a kapcsolókat, a konnektorokat és a lámpákat.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Melyik helyiségben milyen bútorok és gépek lesznek?</li><li>Honnan szeretnéd kapcsolni a lámpákat?</li><li>Tervezel később klímát, hőszivattyút vagy autótöltőt?</li></ul></details><button class="under" type="button" data-request="0">Erről kérek ajánlatot</button></div>
 </article>
 <article id="tema1" class="service" hidden>
 <div class="illustration"><div class="photo p1" role="img" aria-label="Kültéri mérőszekrény a ház kerítésénél."></div></div>
 <div class="detail"><div class="eyebrow">Mérőhely és bővítés</div><h3>Elbírja a hálózat az új gépeket?</h3>
-<p>Indukciós főzőlap, klíma, hőszivattyú. Megnézzük, mi működhet egyszerre, és ehhez mekkora teljesítményre lesz szükséged.</p><p>Felmérjük a meglévő mérőhelyet, egyeztetjük a bővítés teendőit, és elvégezzük a szükséges átalakítást. Új mérőhelyet is kialakítunk.</p><button class="under" type="button" data-request="1">Erről kérek ajánlatot</button></div>
+<p>Indukciós főzőlap, klíma, hőszivattyú. Megnézzük, mi működhet egyszerre, és ehhez mekkora teljesítményre lesz szükséged.</p><p>Felmérjük a meglévő mérőhelyet, egyeztetjük a bővítés teendőit, és elvégezzük a szükséges átalakítást. Új mérőhelyet is kialakítunk.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Új bekötést szeretnél, vagy a meglévőt bővítenéd?</li><li>Milyen nagyobb gépek működnek majd egyszerre?</li><li>Van kép a jelenlegi mérőhelyről, amin nem látszanak személyes adatok?</li></ul></details><button class="under" type="button" data-request="1">Erről kérek ajánlatot</button></div>
 </article>
 <article id="tema2" class="service" hidden>
 <div class="illustration"><div class="photo p2" role="img" aria-label="Napelemek egy cseréptetőn, a háttérben dombokkal."></div></div>
-<div class="detail"><div class="eyebrow">Napelem</div><h3>Mikor fogy nálad a legtöbb áram?</h3>
-<p>Máshogy érdemes tervezni, ha napközben otthon dolgozol, és máshogy, ha este indítod el a gépeket vagy töltöd az autót.</p><p>Az éves fogyasztást, a tető tájolását és az árnyékot is figyelembe vesszük. Ezek alapján javaslunk rendszert, és vállaljuk a telepítését.</p><button class="under" type="button" data-request="2">Erről kérek ajánlatot</button></div>
+<div class="detail"><div class="eyebrow">Napelem</div><h3>Mikor használod a legtöbb áramot?</h3>
+<p>Máshogy érdemes tervezni, ha napközben otthon dolgozol, és máshogy, ha este indítod el a gépeket vagy töltöd az autót.</p><p>Az éves fogyasztást, a tető tájolását és az árnyékot is figyelembe vesszük. Ezek alapján javaslunk rendszert, és vállaljuk a telepítését.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Mennyi áramot használtál az elmúlt évben?</li><li>Napközben vagy inkább este fogy több áram?</li><li>Milyen a tető tájolása, és mikor éri árnyék?</li></ul></details><button class="under" type="button" data-request="2">Erről kérek ajánlatot</button></div>
 </article>
 <article id="tema3" class="service" hidden>
 <div class="illustration"><div class="photo p3" role="img" aria-label="Fali autótöltő a fedett beállóban, autóhoz csatlakoztatva."></div></div>
 <div class="detail"><div class="eyebrow">Autótöltő</div><h3>Hová állsz be esténként?</h3>
-<p>Jó helyen van a töltő, ha kényelmesen eléred vele az autó csatlakozóját, és reggel senkinek sem kell átlépnie a kábelen.</p><p>Megnézzük a beállót és a hálózat kapacitását, egyeztetjük a töltési igényt, majd felszereljük és beüzemeljük a töltőt.</p><button class="under" type="button" data-request="3">Erről kérek ajánlatot</button></div>
+<p>Jó helyen van a töltő, ha kényelmesen eléred vele az autó csatlakozóját, és reggel senkinek sem kell átlépnie a kábelen.</p><p>Megnézzük a beállót és a hálózat kapacitását, egyeztetjük a töltési igényt, majd felszereljük és beüzemeljük a töltőt.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Milyen autót töltenél, és melyik oldalon van a csatlakozója?</li><li>Általában hány kilométert vezetsz egy nap?</li><li>Mennyi ideig áll otthon az autó két út között?</li></ul></details><button class="under" type="button" data-request="3">Erről kérek ajánlatot</button></div>
 </article>
 <article id="tema4" class="service" hidden>
 <div class="illustration"><div class="photo p4" role="img" aria-label="Biztonsági kamera egy faeresz alatt."></div></div>
 <div class="detail"><div class="eyebrow">Kamera és riasztó</div><h3>Szeretnéd látni, ki áll a kapunál?</h3>
-<p>Közösen végigjárjuk a bejáratokat, a garázst és a teraszt. Megbeszéljük, hol szeretnél képet látni, és mikor kérsz riasztást.</p><p>Kiépítjük a kamerás és riasztórendszert, beállítjuk az értesítéseket, és megmutatjuk, hogyan használhatod a telefonodról.</p><button class="under" type="button" data-request="4">Erről kérek ajánlatot</button></div>
+<p>Közösen végigjárjuk a bejáratokat, a garázst és a teraszt. Megbeszéljük, hol szeretnél képet látni, és mikor kérsz riasztást.</p><p>Kiépítjük a kamerás és riasztórendszert, beállítjuk az értesítéseket, és megmutatjuk, hogyan használhatod a telefonodról.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Melyik bejáratot vagy területet szeretnéd figyelni?</li><li>Mikor legyen éles a riasztó, és van-e kisállat a házban?</li><li>Ki kapjon értesítést, ha történik valami?</li></ul></details><button class="under" type="button" data-request="4">Erről kérek ajánlatot</button></div>
 </article>
 <article id="tema5" class="service" hidden>
 <div class="illustration"><div class="photo p5" role="img" aria-label="Kábeltálcák és világítótestek egy ipari műhelyben."></div></div>
 <div class="detail"><div class="eyebrow">Ipari munkák</div><h3>Mikor állhat le a műhely?</h3>
-<p>Egy új gép bekötésénél vagy egy csarnok világításának cseréjénél a műszakrend ugyanúgy számít, mint a műszaki terv.</p><p>A kivitelezést az üzem működéséhez és a többi szakághoz igazítjuk. Erősáramú hálózatot, világítást és gyengeáramú rendszereket is kiépítünk.</p><button class="under" type="button" data-request="5">Erről kérek ajánlatot</button></div>
+<p>Egy új gép bekötésénél vagy egy csarnok világításának cseréjénél a műszakrend ugyanúgy számít, mint a műszaki terv.</p><p>A kivitelezést az üzem működéséhez és a többi szakághoz igazítjuk. Erősáramú hálózatot, világítást és gyengeáramú rendszereket is kiépítünk.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Milyen berendezésekhez és mekkora területre készüljünk?</li><li>Melyik munkaterület mikor adható át szerelésre?</li><li>Van alaprajz, géplista vagy műszaki kiírás?</li></ul></details><button class="under" type="button" data-request="5">Erről kérek ajánlatot</button></div>
 </article></div>
 </div>
 </section>
@@ -298,7 +378,7 @@ body{overflow-wrap:break-word}
 </section>
 <section id="rolunk" class="family"><div class="wrap familyIn">
 <div><div class="eyebrow">Jánoshida · GVEST</div><h2>Családi csapat,<br>több évtizedes<br>tapasztalat<em>.</em></h2></div>
-<div><p>Gyárakban, szállodákban és egy metróvonal fejlesztésén is dolgoztunk. Egy családi házban a mindennapi apróságokon érzed igazán, hogy jól sikerült a munka.</p><p>Le tudod kapcsolni a hálószoba világítását az ágyból? Van konnektor a porszívónak ott, ahol tárolod? Ezeket a kérdéseket még az első falhorony előtt feltesszük.</p>
+<div><p>Gyárakban, szállodákban és egy metróvonal fejlesztésén is dolgoztunk. Egy családi házban a mindennapi apróságokon érzed igazán, hogy jól sikerült a munka.</p><p>Le tudod kapcsolni a lámpát az ágyból? Van konnektor ott, ahol a porszívót töltöd? Ezeket a kérdéseket még a falak vésése előtt feltesszük.</p>
 <a class="under" href="#kapcsolat">Beszéljünk a terveidről</a></div>
 </div></section>
 </main>
@@ -312,14 +392,15 @@ body{overflow-wrap:break-word}
 </footer>
 <dialog id="quote" aria-labelledby="reqtitle">
 <div class="dialogBody"><button class="close" type="button" aria-label="Bezárás"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m-14 0L19 5"/></svg></button><h2 id="reqtitle">Ajánlatkérés<em>.</em></h2>
-<p class="introForm">Az üzenetet a saját leveleződből küldheted el az <a href="mailto:info@gvest.hu">info@gvest.hu</a> címre.</p>
+<p class="introForm">A levelet te küldöd el az <a href="mailto:info@gvest.hu">info@gvest.hu</a> címre a saját leveleződből.</p>
 <form id="request" method="dialog">
-<label for="topic">Milyen munkáról van szó?</label>
+<label for="topic">Milyen munkára kérsz ajánlatot?</label>
 <div class="selection"><select id="topic" name="topic"><option value="0">Villanyszerelés</option><option value="1">Mérőhely és bővítés</option><option value="2">Napelem</option><option value="3">Autótöltő</option><option value="4">Kamera és riasztó</option><option value="5">Ipari villanyszerelés</option><option value="6">Többféle vagy egyéb munka</option></select><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
 <div class="fields"><div><label for="town">Település</label><input id="town" autocomplete="address-level2" placeholder="Pl. Szolnok" maxlength="60" required></div>
 <div><label for="phone">Telefon <span>(opcionális)</span></label><input type="tel" id="phone" autocomplete="tel" placeholder="+36" maxlength="35"></div></div>
-<label for="message">Röviden a terveidről</label><textarea id="message" maxlength="500" rows="4" required placeholder="Új ház vagy felújítás? Mekkora az alapterület, és mikor kezdődne a munka?"></textarea>
-<div class="actions"><button type="submit" class="cta">Levelező megnyitása</button><button type="button" id="copy" class="under">Szöveg másolása</button></div>
+<label for="message">Röviden a terveidről</label><textarea id="message" maxlength="500" rows="3" required placeholder="Új ház vagy felújítás? Mekkora az alapterület, és mikor kezdődne a munka?"></textarea>
+<div class="actions"><button type="submit" class="cta">Levél megnyitása</button><button type="button" id="copy" class="under">Másolás</button></div>
+<a class="direct" href="tel:+36304390364"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3a1 1 0 0 0-1-1l-4-1-2 2c-3-1-6-4-7-7l2-2-1-4Q8 3 6 3Z"/></svg>Inkább telefonálok</a>
 <p id="status" role="status"></p><textarea id="draft" aria-label="Másolható levél" hidden readonly rows="6"></textarea>
 </form>
 </div>
@@ -344,6 +425,10 @@ body{overflow-wrap:break-word}
   <div class="pictureActions"><button type="button" id="choosePicture" class="cta">Fotó választása</button><button type="button" id="usePicture" class="cta" disabled>Megnézem az oldalon</button></div>
   <button type="button" id="restorePicture" class="under" hidden>Eredeti kép visszaállítása</button>
  </div>
+</dialog>
+<dialog id="large" aria-labelledby="picName">
+<div class="largeTop"><span id="picName" aria-live="polite"></span><button type="button" id="closePic" aria-label="Nagyított kép bezárása"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5 19 19 M5 19 19 5"/></svg></button></div>
+<div class="viewer"></div><div class="chooser" role="group" aria-label="Szolgáltatásfotók"></div>
 </dialog>
 <script>(()=>{
 "use strict";
@@ -519,5 +604,69 @@ $('#copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(data.body);status.textContent='Az üzenetet kimásoltad. A címzett info@gvest.hu.'}
   catch{draft.value=data.body;draft.hidden=false;draft.focus();draft.select();status.textContent='Másold ki az alábbi üzenetet, és küldd az info@gvest.hu címre.'}
 };
+(()=>{
+ const large=$('#large'),viewer=$('#large .viewer'),label=$('#picName'),selector=$('#large .chooser');
+ let current=0, hero=false;
+ const names=articles.map(a=>a.querySelector('.eyebrow').textContent);
+ const moveReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function showFrame(i){
+  current=(i+6)%6;
+  const source=hero?(client?$('.industry .photo'):$('#portrait')):articles[current].querySelector('.photo');
+  const alt=source.alt||source.getAttribute('aria-label')||'Ipari műhely világítása';
+  label.textContent=hero?(client?'Vállalkozásnak':'Otthonra'):names[current];
+  selector.hidden=hero;
+  selector.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===current)));
+  viewer.replaceChildren();
+  if(source.tagName==='IMG'||source.classList.contains('localPicture')){
+    const hi=document.createElement('img');hi.alt=alt;hi.draggable=false;
+    hi.src=source.tagName==='IMG'?source.src:source.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');
+    viewer.append(hi);
+  }else{
+    const panel=source.cloneNode(false);panel.setAttribute('role','img');panel.setAttribute('aria-label',alt);viewer.append(panel)
+  }
+  viewer.classList.remove('reveal');void viewer.offsetWidth;viewer.classList.add('reveal')
+ }
+ function openPic(i){
+  hero=i===-1;showFrame(i);large.showModal();document.body.classList.add('locked')
+ }
+ function swipe(el,cb){
+  let x=0,y=0,active=false;
+  el.addEventListener('touchstart',ev=>{
+   active=ev.touches.length===1;
+   if(active){x=ev.touches[0].clientX;y=ev.touches[0].clientY}
+  },{passive:true});
+  el.addEventListener('touchcancel',()=>active=false,{passive:true});
+  el.addEventListener('touchend',ev=>{
+   if(!active||!ev.changedTouches.length)return;
+   active=false;
+   const dx=ev.changedTouches[0].clientX-x,dy=ev.changedTouches[0].clientY-y;
+   if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)cb(dx<0?1:-1)
+  },{passive:true})
+ }
+ function addZoom(el,i){
+  const button=document.createElement('button');button.type='button';button.className='expandPic';
+  button.setAttribute('aria-label',i<0?'Nyitókép nagyítása':names[i]+' – kép nagyítása');button.setAttribute('aria-haspopup','dialog');
+  button.innerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>';
+  button.onclick=()=>openPic(i);el.append(button)
+ }
+ addZoom($('.heroPic'),-1);
+ articles.forEach((a,i)=>{
+  const area=a.querySelector('.illustration');addZoom(area,i);
+  swipe(area,dir=>{
+   const idx=(i+dir+6)%6;choose(idx,false);setAddress(topics[idx]);
+   if($('#reszlet').getBoundingClientRect().top<40)$('#reszlet').scrollIntoView({block:'start',behavior:moveReduced()?'instant':'smooth'})
+  });
+  const control=document.createElement('button');
+  control.type='button';control.setAttribute('aria-label',names[i]);control.onclick=()=>showFrame(i);selector.append(control)
+ });
+ swipe(viewer,dir=>{if(!hero)showFrame(current+dir)});
+ large.addEventListener('keydown',e=>{if(!hero&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showFrame(current+(e.key==='ArrowRight'?1:-1))}});
+ $('#closePic').onclick=()=>large.close();
+ large.addEventListener('click',e=>{if(e.target===large)large.close()});
+ large.addEventListener('close',()=>{
+   document.body.classList.remove('locked');viewer.replaceChildren();
+   if(!hero&&current!==selected){choose(current,false);setAddress(topics[current]);articles[current].querySelector('.expandPic').focus({preventScroll:true})}
+ });
+})();
 })();</script>
 </body></html>
