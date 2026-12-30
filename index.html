@@ -299,6 +299,85 @@ body{overflow-wrap:break-word}
  @keyframes drawdown{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 }
 
+
+/* Referenciák */
+@media(min-width:921px) and (max-width:1180px){nav{gap:1.55vw;font-size:14px}.head{gap:13px}.call{font-size:15px}}
+.references{padding-block:clamp(50px,5.5vw,94px) clamp(36px,4vw,70px);border-bottom:1px solid var(--rule);scroll-margin-top:0}
+.refIntro,.refEnd,.refEnd>div,.refViewHead,.refViewFoot,.refMeta,#refLocation{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.refIntro{align-items:flex-end;margin-bottom:clamp(20px,2.4vw,38px)}#refIntroText{color:var(--text);font-size:clamp(16px,1.35vw,20px);margin-top:12px;letter-spacing:-.02em}
+.refChoose{width:min(42%,415px)}.refChoose label{margin-top:0}.refChoose select{text-overflow:ellipsis}
+.refStage{display:grid;grid-template-columns:1.32fr 1fr;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:white}
+#mapHome,#mapEdit{position:relative;min-width:0;background:#e6ebe7}
+#mapHome{min-height:435px}#refMap{position:absolute;inset:0;isolation:isolate;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;background:linear-gradient(125deg,#dfeae1,#f3efe3)}
+#refMap:focus-visible{outline-offset:-3px}#refMap:active{cursor:grabbing}
+#refTiles,#refPins,#refTerrain{position:absolute;inset:0;pointer-events:none}
+#refTiles{filter:saturate(.6) contrast(.96);overflow:hidden}
+#refTiles img{position:absolute;display:block;width:256px;height:256px;max-width:none;user-select:none}
+#refTerrain{color:#576664;font:600 12px/1.35 Arial,sans-serif}
+#refTerrain span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:-.015em}
+#refTerrain span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#73867f;margin-right:5px;vertical-align:middle}
+#refTerrain svg{position:absolute;width:100%;height:100%}
+#refPins{z-index:1}.refPin{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:46px;min-height:48px;filter:drop-shadow(0 3px 4px #17263838)}
+.refPin>span{display:block;color:white;background:var(--ink);border-radius:6px;padding:7px 12px;font-size:15px;letter-spacing:-.03em;line-height:1.2;font-weight:700;max-width:172px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:5px}
+.refPin svg{height:42px;width:37px;display:block;color:var(--ink);transition:transform .23s;transform-origin:center bottom}
+.refPin.selected,.refPin:hover,.refPin:focus-visible{z-index:2}
+.refPin.selected svg,.refPin:hover svg{color:var(--accent);height:48px;width:42px}
+.refPin:not(.selected):not(:hover):not(:focus-visible) span{display:none}
+.refPin:hover svg,.refPin:focus-visible svg{transform:scale(1.09)}
+.refPin:after{content:"";width:20px;height:7px;position:absolute;bottom:-3px;border-radius:50%;background:#08172e4a;z-index:-1}
+#mapTools{position:absolute;z-index:3;top:14px;left:14px;display:grid;gap:1px;box-shadow:0 2px 9px #11213d2a;background:#dedfda;border-radius:8px;overflow:hidden}
+#mapTools button{width:44px;height:44px;background:white;display:grid;place-items:center}
+#mapTools button:hover,#mapTools button:focus-visible{color:var(--deep);outline-offset:-3px}#mapTools button:disabled{color:#a7a5a2;cursor:default}
+#osmCredit{position:absolute;right:0;bottom:0;background:#fffffff2;font-size:11px;padding:3px 6px;color:#293d50;text-decoration:underline;z-index:3;cursor:pointer}
+#mapStatus{position:absolute;left:10px;bottom:30px;background:#ffffffec;z-index:2;font-size:12px;padding:4px 8px;border-radius:4px;max-width:85%}
+.refCard{min-width:0;overflow-wrap:anywhere;position:relative}
+#refPicture,#refShot,#refBig{position:relative;display:block;width:100%;overflow:hidden;background:#1a2934}
+#refPicture{aspect-ratio:2.08;cursor:zoom-in}#refShot{height:100%}
+#refShot img,#refBig img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#refShot img{transition:transform .5s ease}#refPicture:hover img{transform:scale(1.035)}
+#refPicture:focus-visible{outline-offset:-4px}
+.refBadge,.refExpand{position:absolute;color:#fff;background:#101d2bd9;display:flex;align-items:center;justify-content:center}
+.refBadge{left:15px;bottom:13px;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600;letter-spacing:.015em}
+.refExpand{right:13px;top:13px;width:39px;height:39px;border-radius:50%}.refExpand svg{width:18px}
+.refInfo{padding:clamp(20px,2.1vw,34px);padding-bottom:clamp(14px,1.65vw,26px);overflow-wrap:anywhere}
+.refMeta{justify-content:flex-start;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--deep);font-weight:600;letter-spacing:-.015em}
+.refMeta .icon{width:18px;height:18px}.refMeta span{color:var(--text);font-weight:500}.refMeta span:before{content:"·";padding-right:7px}
+.refInfo h3{margin:11px 0 6px;font-size:clamp(28px,2.65vw,42px);letter-spacing:-.052em}
+.refClient{font-weight:700;font-size:17px;letter-spacing:-.025em}
+.refInfo p{color:var(--text);font-size:clamp(16px,1.2vw,18px);letter-spacing:-.01em;line-height:1.45;margin:8px 0 14px;white-space:pre-line}
+.refStars{display:flex;align-items:center;gap:9px;min-height:29px;flex-wrap:wrap}.refStars span{color:#757e86;font:21px/1 Arial,sans-serif;letter-spacing:1px}.refStars.rated span{color:#ac430d}.refStars small{color:#52606b;font-size:14px}
+.refInfo blockquote{margin:10px 0 6px;white-space:pre-line;font-size:17px;line-height:1.5}
+.refInfo cite{font-size:14px;font-style:normal;font-weight:600}.refInfo .under{gap:10px;color:var(--ink);margin-top:11px}.refInfo .under:after{background:var(--accent)}
+.refInfo .under:hover{color:var(--deep)}.refInfo .under svg{width:19px;color:var(--deep)}
+.refEnd{margin-top:10px;color:var(--text);font-size:14px}.refEnd>div{gap:15px;flex-wrap:wrap}
+.refEnd .under{color:var(--text);font-size:14px;gap:5px}.refEnd .under:after{height:1px;bottom:9px}.refEnd svg{width:17px}
+#refViewer{width:min(730px,calc(100% - 24px));background:white}
+.refViewHead{background:var(--ink);color:white;padding:5px 8px 5px 20px;font-weight:700;position:sticky;top:0;z-index:2;overflow-wrap:anywhere}
+.refViewHead button{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0}
+#refBig{aspect-ratio:1.5;max-height:43vh;max-height:43dvh}
+#refBig img{object-fit:contain}#refDetail .refInfo{padding-bottom:10px}
+.refViewFoot{padding:3px clamp(20px,2.1vw,34px) 17px;font-size:13px;color:var(--text);flex-wrap:wrap}.refViewFoot a{text-decoration:underline;text-underline-offset:3px}.refViewFoot .under{font-size:14px}
+#refEdit{width:min(630px,calc(100% - 24px))}#refEdit .introForm{margin-top:12px}#refForm textarea{display:block;resize:vertical}
+#refLocation{font-size:13px;color:var(--text);margin-top:6px}#refPick{display:flex;align-items:center;gap:4px;color:var(--deep);font-size:14px;flex-shrink:0;font-weight:700;min-height:44px}
+#refPick svg{width:16px}#mapEdit{height:250px;overflow:hidden;border-radius:6px}#mapEdit #refMap{cursor:crosshair}#mapEdit #refMap .refPin{pointer-events:none}
+#refRating{padding:0;margin:20px 0 0;border:none}#refRating legend{font-weight:bold;font-size:15px;padding:0}#refRating legend span{color:var(--text);font-weight:400}
+#refRating>div{display:flex;align-items:center}#refRating [data-score]{text-align:center;min-height:44px;width:44px;color:#92999f;font-size:29px}#refRating button.on{color:var(--deep)}#refUnrate{font-size:14px;min-height:44px;margin-left:10px;text-decoration:underline}
+#refWarn{color:#9e2500;margin:13px 0;font-weight:600}#refSave:disabled{opacity:.6}
+@media(max-width:1020px){.refStage{grid-template-columns:1fr 1fr}.refEnd{align-items:flex-start}.refEnd p{margin-top:10px}}
+@media(max-width:740px){
+.references{padding-block:24px 32px}.refIntro,.refEnd{display:grid;grid-template-columns:100%;gap:10px}
+.refChoose{width:100%}#refIntroText{margin-top:8px;line-height:1.36}.refIntro{margin-bottom:17px}
+.refStage{display:block}#mapHome{height:clamp(212px,58vw,302px);min-height:0}#refPicture{aspect-ratio:2.3}
+.refEnd{gap:3px;font-size:13px}.refEnd p{margin-top:2px}.refEnd>div{justify-content:flex-start;gap:0 17px}
+#mapTools{top:10px;left:10px}#mapTools button{width:42px;height:42px}
+.refPin>span{font-size:14px;padding:6px 10px}.refPin.selected svg,.refPin:hover svg{height:42px;width:37px}
+.refMeta{font-size:13px}.refInfo{padding:17px 18px 14px}.refInfo h3{margin:8px 0 4px}.refClient{font-size:16px}
+.refInfo p{margin:6px 0 9px}.refInfo .under{margin-top:6px}.refStars small{font-size:13px}
+.refExpand{width:34px;height:34px;right:10px;top:10px}.refBadge{bottom:9px;left:10px}
+#refLocation{display:block}.refViewFoot{padding-inline:18px}#refEditTitle{font-size:30px}#refForm input[type=file]{font-size:14px}
+}
+@media(max-width:365px){#refRating [data-score]{width:37px}.refInfo{padding-inline:14px}.refStars{gap:5px}.refStars span{font-size:18px}}
+
 </style>
 </head>
 <body id="eleje">
@@ -308,7 +387,7 @@ body{overflow-wrap:break-word}
 <a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 <header><div class="wrap head"><a href="#eleje" aria-label="GVEST kezdőlap" class="brand"><svg viewBox="0 0 50 42" class="brandmark" fill="currentColor" aria-hidden="true"><path d="M0 4h11.3l9.1 16.4-5.8 10.1zM15 4h11.3l1.6 3.2-5.6 9.9zM34.8 4h11.7L26.8 39H15z"/></svg>GVEST</a>
 <nav id="menu" aria-label="Főmenü">
-<a href="#munkak">Szolgáltatások</a><a href="#menet">Így dolgozunk</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a>
+<a href="#munkak">Szolgáltatások</a><a href="#referenciak">Referenciák</a><a href="#menet">Így dolgozunk</a><a href="#rolunk">Rólunk</a><a href="#kapcsolat">Kapcsolat</a>
 </nav>
 <a class="call" href="tel:+36304390364" aria-label="GVEST hívása, +36 30 439 0364"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3a1 1 0 0 0-1-1l-4-1-2 2c-3-1-6-4-7-7l2-2-1-4Q8 3 6 3Z"/></svg><span>+36 30 439 0364</span></a>
 <button type="button" class="menuBtn" aria-controls="menu" aria-label="Menü" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m-14 0L19 5"/></svg></button>
@@ -368,6 +447,37 @@ body{overflow-wrap:break-word}
 </article></div>
 </div>
 </section>
+<section class="references" id="referenciak" aria-labelledby="refHeading"><div class="wrap">
+<div class="refIntro"><div><h2 id="refHeading">Referenciák<em>.</em></h2>
+<p id="refIntroText">Koppints a térképen a jelölőre a részletekért.</p></div>
+<div class="refChoose" hidden><label for="refSelect">Munka kiválasztása</label>
+<div class="selection"><select id="refSelect"></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+<div class="refStage" id="refStage">
+<div id="mapHome">
+<div id="refMap" role="region" aria-label="Munkák térképe" tabindex="0">
+<div id="refTerrain" aria-hidden="true"></div><div id="refTiles" aria-hidden="true"></div>
+<div id="refPins" role="group" aria-label="Helyszínek"></div>
+<div id="mapTools" role="group" aria-label="Térkép vezérlése">
+<button type="button" aria-label="Térkép nagyítása" id="closer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<button type="button" aria-label="Térkép kicsinyítése" id="farther"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<button type="button" aria-label="Összes helyszín" title="Összes helyszín" id="fitRef"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m10 5h-5m-5 5v5m-5-10H2"/></svg></button></div>
+<div id="mapStatus" role="status" hidden></div>
+<a id="osmCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap közreműködői</a>
+</div></div>
+<article class="refCard" aria-live="polite" aria-atomic="true">
+<button type="button" id="refPicture" aria-label="A fotó és a munka részleteinek megnyitása" aria-haspopup="dialog">
+<span id="refShot"></span><span class="refExpand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
+<div class="refInfo"><div class="refMeta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><strong id="refTown"></strong><span id="refType"></span></div>
+<h3 id="refTitle">Új családi ház</h3><div class="refClient" id="refClient">Kiss Máté</div><p id="refBody"></p>
+<div id="refFeedback"><div class="refStars" id="refStars"><span aria-hidden="true"></span><small></small></div>
+<blockquote id="refQuote"></blockquote><cite id="refBy"></cite></div>
+<button type="button" class="under" id="refRequest">Hasonló munkát tervezek <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+</div>
+</article></div>
+<div class="refEnd"><p id="refDisclaimer">A jelölő a települést mutatja.</p>
+<div><button id="refExport" type="button" class="under" hidden>Mentés fájlba</button>
+<button id="refClear" class="under" type="button" hidden>Próba törlése</button><button id="tryRef" type="button" class="under" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg> Saját referencia kipróbálása</button></div></div>
+</div></section>
 <section class="method wrap" id="menet" aria-labelledby="proc">
 <div class="methodTop"><h2 id="proc">Így dolgozunk<em>.</em></h2><p>Az első beszélgetéshez egy vázlat is elég. Ha már van alaprajzod, azon együtt végig tudunk menni.</p></div>
 <div class="steps">
@@ -430,6 +540,31 @@ body{overflow-wrap:break-word}
 <div class="largeTop"><span id="picName" aria-live="polite"></span><button type="button" id="closePic" aria-label="Nagyított kép bezárása"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5 19 19 M5 19 19 5"/></svg></button></div>
 <div class="viewer"></div><div class="chooser" role="group" aria-label="Szolgáltatásfotók"></div>
 </dialog>
+<dialog id="refViewer" aria-labelledby="refCaption"><div class="refViewHead"><span id="refCaption"></span><button aria-label="Referencia bezárása" type="button" class="refExit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M5 19 19 5"/></svg></button></div>
+<div id="refBig"></div><div id="refDetail"></div>
+<div class="refViewFoot"><a id="refCredit" rel="noopener noreferrer" target="_blank"></a><button type="button" id="refNext" class="under" hidden>Következő munka</button></div></dialog>
+<dialog id="refEdit" aria-labelledby="refEditTitle"><div class="dialogBody">
+<button type="button" class="close refExit" aria-label="Referenciapróba bezárása"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M5 19 19 5"/></svg></button>
+<h2 id="refEditTitle">Saját referencia<em>.</em></h2>
+<p class="introForm">A próbát csak te látod. Adataidat fájlba mentheted, az oldal frissítésekor a próba törlődik.</p>
+<form id="refForm" method="dialog">
+<label for="refName">Munka neve</label><input id="refName" placeholder="Pl. Családi ház teljes felújítása" required maxlength="76">
+<label for="refCustomer">Megrendelő neve <span>(opcionális)</span></label><input id="refCustomer" maxlength="60" autocomplete="off"><label for="refService">Szolgáltatás</label><div class="selection"><select id="refService"></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+<label for="refPlace">Település, pontos cím nélkül</label>
+<input id="refPlace" list="refPlaces" placeholder="Pl. Jánoshida" autocomplete="off" maxlength="50" required>
+<datalist id="refPlaces"></datalist>
+<div id="refLocation"><span id="refLocationText" role="status">A jelölő helyét a térképen is kiválaszthatod.</span><button type="button" id="refPick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Pont kijelölése</button></div>
+<div id="mapEdit" hidden></div>
+<label for="refDesc">Mi készült el?</label><textarea id="refDesc" rows="3" placeholder="Pár mondat a kivitelezésről" required maxlength="500"></textarea>
+<label for="refFile">Fénykép <span>(opcionális)</span></label>
+<input type="file" id="refFile" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif">
+<fieldset id="refRating"><legend>Ügyfélértékelés <span>(opcionális)</span></legend>
+<div><button type="button" data-score="1" aria-label="1 csillag">★</button><button type="button" data-score="2" aria-label="2 csillag">★</button><button type="button" data-score="3" aria-label="3 csillag">★</button><button type="button" data-score="4" aria-label="4 csillag">★</button><button type="button" data-score="5" aria-label="5 csillag">★</button><button type="button" id="refUnrate">Törlés</button></div></fieldset>
+<label for="refComment">Ügyfél véleménye <span>(opcionális)</span></label><textarea id="refComment" rows="2" maxlength="400" placeholder="Az eredeti, megosztható visszajelzés"></textarea>
+<label for="refAuthor">Értékelő neve <span>(opcionális)</span></label><input id="refAuthor" maxlength="55" placeholder="Pl. keresztnév vagy monogram">
+<p role="status" id="refWarn"></p>
+<button class="cta" id="refSave" type="submit">Megnézem a térképen</button>
+</form></div></dialog>
 <script>(()=>{
 "use strict";
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
@@ -668,5 +803,257 @@ $('#copy').onclick=async()=>{
    if(!hero&&current!==selected){choose(current,false);setAddress(topics[current]);articles[current].querySelector('.expandPic').focus({preventScroll:true})}
  });
 })();
+
+/* Településszintű referenciák. A helyi próba csak a lap bezárásáig él. */
+(()=>{
+const jobs=[{"city":"Jászberény","kind":0,"name":"Új családi ház","customer":"Kiss Máté","about":"A ház teljes villanyszerelését mi végeztük, az alapszereléstől a kapcsolók és a konnektorok felszereléséig.","slug":"jaszbereny","lat":47.5,"lng":19.91,"score":null,"author":"","review":"","image":"https://images.pexels.com/photos/13752348/pexels-photo-13752348.jpeg?auto=compress&dpr=1&h=750&w=1260","illustration":true,"credit":"Gustavo Galeano Maz · Pexels","source":"https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/"}];
+const liveCount=jobs.length, services=articles.map(a=>a.querySelector('.eyebrow').textContent.trim());
+const towns={"Jászberény":[47.50,19.91],"Jánoshida":[47.38,20.06],"Jászalsószentgyörgy":[47.37,20.10],"Jászboldogháza":[47.37,20.00],"Jászapáti":[47.51,20.14],"Jászárokszállás":[47.64,19.98],"Jászfényszaru":[47.57,19.72],"Jászjákóhalma":[47.52,20.00],"Jászladány":[47.37,20.17],"Jásztelek":[47.48,20.00],"Alattyán":[47.43,20.04],"Hatvan":[47.67,19.68],"Gyöngyös":[47.78,19.93],"Szolnok":[47.17,20.18],"Nagykáta":[47.42,19.74],"Budapest":[47.50,19.04],"Gödöllő":[47.60,19.35],"Heves":[47.60,20.28],"Cegléd":[47.17,19.80],"Törökszentmiklós":[47.17,20.42],"Abony":[47.19,20.00],"Füzesabony":[47.75,20.42],"Eger":[47.90,20.38],"Kecskemét":[46.91,19.69],"Debrecen":[47.53,21.63],"Miskolc":[48.10,20.78],"Szeged":[46.25,20.15],"Vác":[47.78,19.13],"Salgótarján":[48.10,19.80],"Kisköre":[47.50,20.50],"Tiszafüred":[47.62,20.76],"Monor":[47.35,19.45],"Pásztó":[47.92,19.70]};
+const map=$('#refMap'), tiles=$('#refTiles'), pins=$('#refPins'), backdrop=$('#refTerrain'), select=$('#refSelect'), viewer=$('#refViewer'), edit=$('#refEdit'), place=$('#refPlace'), editor=$('#refForm');
+const screenPt=({lat,lng})=>[(lng+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), span=()=>256*2**z;
+let active=0, z=9, centre=screenPt(jobs[0]), picking=false, picked=null, visible=!('IntersectionObserver' in window), drag=null, score=null;
+const tileStore=new Map(), layerBounds=[screenPt({lat:48.64,lng:16}),screenPt({lat:45.68,lng:23})];
+const make=(tag,cls,str)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(str!=null)el.textContent=str;return el};
+const xy=(node,x,y)=>{node.style.left=Math.round(x)+'px';node.style.top=Math.round(y)+'px'};
+const keepInView=(point)=>point.map((val,i)=>clamp(val,layerBounds[0][i],layerBounds[1][i]));
+function geoFrame(){
+ const w=map.clientWidth,h=map.clientHeight,s=span(),left=Math.round(centre[0]*s-w/2),top=Math.round(centre[1]*s-h/2);
+ return {w,h,s,left,top,at:r=>{const [u,v]=screenPt(r);return [u*s-left,v*s-top]}};
+}
+function landscape(){
+ const {at,w,h}=geoFrame();backdrop.replaceChildren();
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const line of [
+ [[47.91,19.71],[47.68,19.68],[47.56,19.72],[47.5,19.91],[47.48,20.00],[47.43,20.04],[47.38,20.06],[47.36,20.1],[47.30,20.12],[47.23,20.11],[47.17,20.19]],
+ [[47.9,21.03],[47.67,20.8],[47.62,20.76],[47.50,20.5],[47.45,20.47],[47.39,20.5],[47.36,20.41],[47.33,20.38],[47.31,20.30],[47.25,20.32],[47.21,20.25],[47.17,20.2],[47.12,20.16],[47.06,20.21],[46.92,20.13],[46.7,20.17],[46.25,20.15]],
+ [[47.82,18.55],[47.79,18.83],[47.81,18.97],[47.77,19.13],[47.66,19.09],[47.6,19.07],[47.50,19.04],[47.41,19.04],[47.28,18.9],[47.16,18.9],[46.96,18.94],[46.7,18.97]]]){
+ const lineEl=document.createElementNS(svg.namespaceURI,'polyline');lineEl.setAttribute('points',line.map(([lat,lng])=>at({lat,lng}).join(',')).join(' '));lineEl.setAttribute('stroke','#9cc9d9');lineEl.setAttribute('stroke-width','3');lineEl.setAttribute('fill','none');lineEl.setAttribute('stroke-linejoin','round');svg.append(lineEl)}
+ backdrop.append(svg);const added=[];
+ for(const [name,[lat,lng]] of Object.entries(towns)){
+ const [x,y]=at({lat,lng});if(x<30||x>w-30||y<15||y>h-15||Math.abs(x-w/2)<82&&Math.abs(y-h/2)<88||added.some(p=>Math.abs(p[0]-x)<112&&Math.abs(p[1]-y)<35))continue;
+ const tag=make('span','',name);xy(tag,x,y);backdrop.append(tag);added.push([x,y])}
+}
+function checkLayer(){
+ const broken=[...tileStore.values()].some(t=>t.dataset.error);
+ $('#mapStatus').hidden=!broken;$('#mapStatus').textContent=broken?'Vázlatos térkép · Újratöltés az ⊙ gombbal':'';
+ tiles.hidden=broken;backdrop.hidden=!broken;
+ if(broken)landscape()
+}
+function placeTiles(){
+ const {w,h,left,top}=geoFrame();if(!visible||!w||!h)return;
+ const seen=new Set();
+ for(let tx=Math.floor(left/256);tx<=Math.floor((left+w-1)/256);tx++)
+ for(let ty=Math.floor(top/256);ty<=Math.floor((top+h-1)/256);ty++){
+ const key=z+'/'+tx+'/'+ty;seen.add(key);let im=tileStore.get(key);
+ if(!im){
+  im=new Image();im.alt='';im.draggable=false;im.referrerPolicy='strict-origin-when-cross-origin';im.decoding='async';
+  im.onerror=()=>{im.dataset.error='1';im.hidden=true;if(im.isConnected)checkLayer()};
+  im.src='https://tile.openstreetmap.org/'+key+'.png';tiles.append(im);tileStore.set(key,im)
+ }
+ xy(im,tx*256-left,ty*256-top)
+ }
+ for(const [k,im] of tileStore)if(!seen.has(k)){im.remove();tileStore.delete(k)}
+ checkLayer()
+}
+function drawPins(){
+ const {at}=geoFrame(),groups=new Map();
+ (picking?(picked?[{...picked,city:place.value.trim()||'Kijelölt hely'}]:[]):jobs).forEach((r,i)=>{
+ const key=r.lat+','+r.lng;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i)
+ });
+ pins.replaceChildren();
+ for(const ids of groups.values()){
+ const current=ids.includes(active)?active:ids[0],r=picking?{...picked,city:place.value.trim()||'Kijelölt hely'}:jobs[current];
+ const pin=make(picking?'div':'button','refPin'+(picking||ids.includes(active)?' selected':''));
+ const label=r.city+(ids.length>1?' · '+ids.length:'');
+ pin.innerHTML='<svg viewBox="0 0 42 48" aria-hidden="true"><path d="M21 46C17 42 2 29 2 21a19 19 0 1 1 38 0c0 8-15 21-19 25Z" fill="currentColor" stroke="white" stroke-width="2.5"/><path d="M23 7 11 23h9l-2 11 13-17h-9Z" fill="white"/></svg>';
+ pin.prepend(make('span','',label));xy(pin,...at(r));
+ if(!picking){pin.type='button';pin.setAttribute('aria-haspopup','dialog');pin.setAttribute('aria-label',label+' – '+r.name+' megnyitása');pin.onclick=()=>openRef(current,ids)}
+ pins.append(pin)
+ }
+}
+function drawMap(){
+ $('#closer').disabled=z>=12;$('#farther').disabled=z<=6;drawPins();placeTiles()
+}
+function fit(){
+ let list=picking?[picked||jobs[active]]:jobs;
+ const pts=list.map(screenPt),mins=[0,1].map(i=>Math.min(...pts.map(p=>p[i]))),maxs=[0,1].map(i=>Math.max(...pts.map(p=>p[i])));
+ centre=mins.map((p,i)=>(p+maxs[i])/2);z=9;
+ while(z>6&&((maxs[0]-mins[0])*span()>map.clientWidth-163||(maxs[1]-mins[1])*span()>map.clientHeight-158))z--;
+ for(const [k,im] of tileStore)if(im.dataset.error){im.remove();tileStore.delete(k)}
+ drawMap()
+}
+$('#closer').onclick=()=>{z=Math.min(12,z+1);drawMap()};
+$('#farther').onclick=()=>{z=Math.max(6,z-1);drawMap()};
+$('#fitRef').onclick=fit;
+map.addEventListener('keydown',e=>{
+ if(e.target!==map)return;
+ const delta={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];
+ if(delta){e.preventDefault();centre=keepInView(centre.map((p,i)=>p+delta[i]/span()));drawMap()}
+ if(e.key==='Home'){e.preventDefault();fit()}
+ if(e.key==='Enter'&&picking){e.preventDefault();pickAt(...centre)}
+});
+map.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||e.target.closest('button,a'))return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:centre,dx:0,dy:0};map.setPointerCapture(e.pointerId)
+});
+map.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;
+ if(Math.hypot(drag.dx,drag.dy)>5)for(const layer of [pins,tiles,backdrop])layer.style.transform='translate('+drag.dx+'px,'+drag.dy+'px)'
+});
+function stopDrag(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const d=drag;drag=null;for(const layer of [pins,tiles,backdrop])layer.style.transform='';
+ if(e.type!=='pointerup')return;
+ if(Math.hypot(d.dx,d.dy)>5){centre=keepInView([d.start[0]-d.dx/span(),d.start[1]-d.dy/span()]);drawMap()}
+ else if(picking){const box=map.getBoundingClientRect(),{left,top,s}=geoFrame();pickAt((left+e.clientX-box.left)/s,(top+e.clientY-box.top)/s)}
+}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(ev,stopDrag);
+if('ResizeObserver' in window)new ResizeObserver(()=>drawMap()).observe(map);
+else window.addEventListener('resize',drawMap);
+if('IntersectionObserver' in window)new IntersectionObserver(items=>{visible=items[0].isIntersecting;if(visible)placeTiles()}).observe(map);
+
+
+function picture(target,r){
+ target.replaceChildren();
+ const badge=make('span','refBadge',r.local?(r.image?'Saját próba':'Saját próba · Illusztráció'):'Illusztráció');
+ const fallback=()=>{target.prepend(make('span','photo p'+r.kind));if(!badge.isConnected)target.append(badge);if(target.id==='refBig')$('#refCredit').hidden=true};
+ if(r.image){
+  const photo=new Image();photo.alt=r.illustration?'Kivilágított modern ház alkonyatkor – illusztráció':r.name;
+  photo.decoding='async';photo.referrerPolicy='no-referrer';if(target.id==='refShot')photo.loading='lazy';
+  photo.onerror=()=>{if(photo.parentNode===target){photo.remove();fallback()}};
+  photo.src=r.image;target.append(photo)
+ }else fallback();
+ if(r.illustration||r.local)target.append(badge)
+}
+function update(){
+ const r=jobs[active];select.replaceChildren(...jobs.map((j,i)=>new Option((j.local?'Próba · ':'')+j.city+' – '+j.name+(j.customer?' · '+j.customer:''),String(i))));
+ select.value=String(active);$('.refChoose').hidden=jobs.length===1;
+ $('#refTown').textContent=r.city;$('#refType').textContent=services[r.kind];
+ $('#refTitle').textContent=r.name;$('#refClient').textContent=r.customer||'';$('#refClient').hidden=!r.customer;
+ $('#refBody').textContent=r.about;
+ $('#refStars').classList.toggle('rated',!!r.score);
+ $('#refStars span').textContent='★'.repeat(r.score||0)+'☆'.repeat(5-(r.score||0));
+ $('#refStars small').textContent=r.score?r.score+' / 5'+(r.local?' · Próbaértékelés':''):(r.review?'Szöveges értékelés':'Még nincs ügyfélértékelés');
+ $('#refQuote').hidden=!r.review;$('#refQuote').textContent=r.review?'„'+r.review+'”':'';
+ $('#refBy').hidden=!(r.author&&(r.review||r.score));$('#refBy').textContent=r.author||'';
+ $('#refExport').hidden=$('#refClear').hidden=jobs.length===liveCount;
+ $('#refDisclaimer').textContent=jobs.length===liveCount?'A jelölő a települést mutatja.':'A saját próbák csak itt láthatók. Frissítéskor törlődnek.';
+ picture($('#refShot'),r)
+}
+function openRef(i,group){
+ active=i;update();
+ const r=jobs[i],credit=$('#refCredit'),next=$('#refNext');
+ $('#refCaption').textContent=r.city+(r.local?' · Saját próba':' · GVEST');
+ credit.hidden=!r.source;credit.textContent=r.credit||'';if(r.source)credit.href=r.source;else credit.removeAttribute('href');
+ picture($('#refBig'),r);
+ const details=$('.refCard .refInfo').cloneNode(true);
+ details.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+ details.querySelector('.under').onclick=()=>{viewer.close();openQuote(r.kind)};
+ $('#refDetail').replaceChildren(details);
+ next.hidden=!group||group.length<2;
+ if(!next.hidden){next.textContent='Következő munka ('+(group.indexOf(i)+1)+'/'+group.length+')';next.onclick=()=>openRef(group[(group.indexOf(i)+1)%group.length],group)}
+ if(!viewer.open)viewer.showModal();
+ document.body.classList.add('locked');viewer.scrollTop=0;
+ if(r.slug)setAddress('referencia-'+r.slug);else setAddress('referenciak')
+}
+function showLink(){
+ const i=jobs.findIndex(j=>j.slug&&location.hash==='#referencia-'+j.slug);
+ if(i>=0&&!viewer.open&&!edit.open){active=i;centre=screenPt(jobs[i]);drawMap();$('#referenciak').scrollIntoView({block:'start',behavior:'instant'});openRef(i)}
+}
+$('#refPicture').onclick=()=>openRef(active,jobs.map((_,i)=>i));
+$('#refRequest').onclick=()=>openQuote(jobs[active].kind);
+select.onchange=()=>{active=Number(select.value);centre=screenPt(jobs[active]);update();drawMap()};
+for(const d of [viewer,edit]){
+ d.querySelector('.refExit').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ d.addEventListener('close',()=>{if(!$('dialog[open]'))document.body.classList.remove('locked')})
+}
+viewer.addEventListener('close',()=>{
+ $('#refBig').replaceChildren();$('#refDetail').replaceChildren();
+ if(location.hash.startsWith('#referencia-'))setAddress('referenciak');
+ const wasPin=pins.contains(document.activeElement);drawPins();
+ if(wasPin)pins.querySelector('.selected')?.focus({preventScroll:true})
+});
+window.addEventListener('hashchange',()=>{if(viewer.open&&!location.hash.startsWith('#referencia-'))viewer.close();else showLink()});
+
+
+/* Saját próba, fájlba menthető, közzététel nélkül. */
+const locationHint=$('#refLocationText'), warning=$('#refWarn'),save=$('#refSave');
+const names=Object.keys(towns).sort((a,b)=>a.localeCompare(b,'hu'));
+$('#refPlaces').replaceChildren(...names.map(name=>new Option(name,name)));
+$('#refService').replaceChildren(...services.map((name,i)=>new Option(name,String(i))));
+function rate(n){
+ score=n;
+ all('#refRating [data-score]').forEach(btn=>{btn.classList.toggle('on',+btn.dataset.score<=score);btn.setAttribute('aria-pressed',String(+btn.dataset.score===score))});
+ $('#refUnrate').hidden=!score
+}
+all('#refRating [data-score]').forEach(btn=>btn.onclick=()=>rate(+btn.dataset.score));
+$('#refUnrate').onclick=()=>rate(null);
+function pickAt(u,v){
+ const lng=+(360*u-180).toFixed(2), lat=+(Math.atan(Math.sinh(Math.PI*(1-2*v)))*180/Math.PI).toFixed(2);
+ if(lat<45.68||lat>48.64||lng<16||lng>23){locationHint.textContent='Válassz magyarországi települést.';return}
+ picked={lat,lng};locationHint.textContent='A település helyét kijelölted.';warning.textContent='';drawPins()
+}
+place.oninput=()=>{
+ const key=names.find(k=>k.localeCompare(place.value.trim(),'hu',{sensitivity:'accent'})===0);
+ picked=key?{lat:towns[key][0],lng:towns[key][1]}:null;
+ locationHint.textContent=key?'A település a térképen szerepel.':'Válassz a listából vagy jelöld meg a település központját.';
+ if(picking){if(picked)fit();else drawPins()}
+};
+function moveMap(toEditor){
+ picking=toEditor;$('#mapEdit').hidden=!toEditor;
+ $(toEditor?'#mapEdit':'#mapHome').append(map);
+ $('#refPick').lastChild.textContent=toEditor?' Térkép bezárása':' Pont kijelölése';
+ map.setAttribute('aria-label',toEditor?'Település központjának kijelölése koppintással vagy a nyilakkal és Enterrel':'Munkák térképe');
+ fit()
+}
+$('#refPick').onclick=()=>{moveMap(!picking);if(picking){locationHint.textContent='Koppints a település központjára.';map.scrollIntoView({block:'nearest'})}};
+let revision=0;
+$('#tryRef').onclick=()=>{
+ editor.reset();place.value='';picked=null;warning.textContent='';rate(null);save.disabled=false;
+ locationHint.textContent='Válassz a listából vagy jelöld meg a település központját.';
+ edit.showModal();document.body.classList.add('locked');edit.scrollTop=0
+};
+edit.addEventListener('close',()=>{revision++;if(picking)moveMap(false);editor.reset();picked=null;rate(null)});
+async function readPicture(file){
+ if(!file)return '';
+ if(file.size>25000000||!/^image\/(jpeg|png|webp|heic|heif|avif)$/i.test(file.type))throw Error();
+ const url=URL.createObjectURL(file);
+ try{
+ const im=new Image();im.src=url;await im.decode();
+ const canvas=document.createElement('canvas'),k=Math.min(1,1440/Math.max(im.naturalWidth,im.naturalHeight));
+ canvas.width=Math.max(1,Math.round(k*im.naturalWidth));canvas.height=Math.max(1,Math.round(k*im.naturalHeight));
+ const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
+ return canvas.toDataURL('image/jpeg',.84)
+ }finally{URL.revokeObjectURL(url)}
+}
+const val=id=>$('#ref'+id).value.trim();
+editor.onsubmit=async e=>{
+ e.preventDefault();warning.textContent='';
+ if(!val('Name')||!val('Place')||!val('Desc')){warning.textContent='Add meg a munka nevét, a települést és a rövid leírást.';return}
+ if(!picked){warning.textContent='Jelöld meg a település központját a térképen.';if(!picking)moveMap(true);locationHint.textContent=warning.textContent;map.scrollIntoView({block:'center'});return}
+ const turn=++revision;save.disabled=true;
+ const job={name:val('Name'),customer:val('Customer'),kind:+val('Service'),city:val('Place'),about:val('Desc'),...picked,score,review:val('Comment'),author:val('Author'),local:true};
+ try{
+ job.image=await readPicture($('#refFile').files[0]);if(turn!==revision||!edit.open)return;
+ jobs.push(job);active=jobs.length-1;edit.close();if(picking)moveMap(false);
+ update();fit();setAddress('referenciak');$('#referenciak').scrollIntoView({block:'start'})
+ }catch{warning.textContent='A kép nem olvasható. Próbálj 25 MB-nál kisebb JPG- vagy PNG-képet.'}
+ finally{save.disabled=false}
+};
+$('#refExport').onclick=()=>{
+ const data=jobs.slice(liveCount).map(j=>({...j,service:services[j.kind]}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const link=make('a');link.download='GVEST-referenciak.json';link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),40000)
+};
+$('#refClear').onclick=()=>{
+ if(!window.confirm('Törlöd a helyi próbákat? A nyilvános referenciák megmaradnak.'))return;
+ jobs.splice(liveCount);active=0;update();fit()
+};
+update();fit();showLink()
+})();
+
 })();</script>
 </body></html>
