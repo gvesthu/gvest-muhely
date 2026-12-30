@@ -378,6 +378,38 @@ body{overflow-wrap:break-word}
 }
 @media(max-width:365px){#refRating [data-score]{width:37px}.refInfo{padding-inline:14px}.refStars{gap:5px}.refStars span{font-size:18px}}
 
+
+#rTools,.rSearch,#rCats,.rNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#rTools{justify-content:space-between;margin-bottom:18px}
+#rCats button{font-weight:bold;font-size:15px;min-height:44px;letter-spacing:-.02em;border-bottom:3px solid transparent}
+#rCats button[aria-pressed=true]{color:var(--deep);border-color:var(--accent)}
+#rCats small{color:#58606b;font-weight:400;margin-left:4px}
+.rSearch{flex-wrap:nowrap}.rSearch input{width:205px;height:44px}.rSearch button{white-space:nowrap}
+#rGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.rThumb{display:flex;flex-direction:column;align-items:stretch;gap:5px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.rFrame{position:relative;display:block;aspect-ratio:1.75;overflow:hidden;border-radius:9px;background:#e6ebe7}
+.rFrame img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transition:transform .35s}
+.rThumb:hover img{transform:scale(1.05)}
+.rThumb small{font-weight:600;color:var(--deep);margin-top:7px}.rThumb strong{font-size:clamp(20px,1.7vw,28px);line-height:1.15;letter-spacing:-.033em;overflow-wrap:anywhere}
+.rNav{position:absolute;top:10px;left:10px;background:#101d2be8;color:white;border-radius:25px;font-size:14px;gap:0}
+.rNav button{width:44px;height:44px;font-size:22px;text-align:center}
+.refPin.many{transform:translate(-50%,-50%);min-height:42px}
+.many b{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:var(--ink);color:white;border:2px solid white;box-shadow:0 0 0 5px #14233924}
+.many.selected b,.many:hover b{background:var(--accent);color:var(--ink)}
+.refPin.many span{position:absolute;bottom:100%;max-width:125px;font-size:13px}
+.refPin.many:after{display:none}#rHere{width:calc(100% - 32px);margin:10px 16px;text-overflow:ellipsis}
+#refCredit,#rLicense{text-decoration:underline}#refCredit{max-width:100%}
+.refInfo h3{font-size:clamp(25px,2.1vw,36px);line-height:1.1}
+#refIntroText{max-width:39em}.refChoose{flex-shrink:0}
+.rMore{margin-top:20px;border-top:1px solid var(--rule);padding-block:14px}.rMore summary{font-weight:bold;cursor:pointer}.rMore li{margin-block:8px}
+.rMore p{margin-block:10px}#rHistory{margin-bottom:50px}
+@media(max-width:980px){#rGallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){#rTools{gap:7px}#rCats{gap:0 13px}#rCats button{font-size:14px;min-height:38px}.rSearch{width:100%;justify-content:space-between}.rSearch input{min-width:0;flex:1}
+#mapHome{height:285px}.refIntro{margin-bottom:8px}.refChoose label{font-size:13px;margin:0 0 3px}#refSelect{height:44px;padding-block:8px}#refIntroText{font-size:15px}
+#rGallery{gap:18px 12px}.rFrame{aspect-ratio:1.26}.rThumb strong{font-size:17px}.rFrame .refBadge{font-size:10px;left:6px;bottom:6px;padding:3px 6px}
+.rNav button{height:40px;width:40px}.refPin.many span{display:none}.many b{height:35px;width:35px}
+}
+@media(max-width:360px){#rGallery{grid-template-columns:100%}.rFrame{aspect-ratio:1.8}}
 </style>
 </head>
 <body id="eleje">
@@ -444,15 +476,17 @@ body{overflow-wrap:break-word}
 <div class="illustration"><div class="photo p5" role="img" aria-label="Kábeltálcák és világítótestek egy ipari műhelyben."></div></div>
 <div class="detail"><div class="eyebrow">Ipari munkák</div><h3>Mikor állhat le a műhely?</h3>
 <p>Egy új gép bekötésénél vagy egy csarnok világításának cseréjénél a műszakrend ugyanúgy számít, mint a műszaki terv.</p><p>A kivitelezést az üzem működéséhez és a többi szakághoz igazítjuk. Erősáramú hálózatot, világítást és gyengeáramú rendszereket is kiépítünk.</p><details class="readiness"><summary>Mit érdemes átgondolni?</summary><ul><li>Milyen berendezésekhez és mekkora területre készüljünk?</li><li>Melyik munkaterület mikor adható át szerelésre?</li><li>Van alaprajz, géplista vagy műszaki kiírás?</li></ul></details><button class="under" type="button" data-request="5">Erről kérek ajánlatot</button></div>
-</article></div>
+</article></div><details class="rMore"><summary>Szolgáltatásaink · Gazsivill</summary><ul><li>Erősáramú villanyszerelés ipari csarnokokban, nagy összeszerelő üzemekben, gyárakban</li><li>Gyengeáramú rendszerek kivitelezése (riasztók, kamerák, számítógépes hálózatok)</li><li>Üzletekben, irodákban épületvillamossági kivitelezés</li><li>Családi házban, panellakásban villamoshálózat szerelése, felújítása, hibakeresés</li><li>Villamos elosztó berendezések karbantartása, javítása</li></ul></details>
 </div>
 </section>
 <section class="references" id="referenciak" aria-labelledby="refHeading"><div class="wrap">
 <div class="refIntro"><div><h2 id="refHeading">Referenciák<em>.</em></h2>
-<p id="refIntroText">Koppints a térképen a jelölőre a részletekért.</p></div>
+<p id="refIntroText">A GVEST és családi vállalkozásunk, a Gazsivill korábbi munkái. A számok az egy jelölőhöz tartozó munkákat mutatják.</p></div>
 <div class="refChoose" hidden><label for="refSelect">Munka kiválasztása</label>
 <div class="selection"><select id="refSelect"></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
-<div class="refStage" id="refStage">
+<div id="rTools"><div id="rCats" role="group" aria-label="Munkatípus"></div><div class="rSearch"><input id="rQ" type="search" aria-label="Keresés a munkák között" placeholder="Helyszín vagy név" autocomplete="off"><button type="button" class="under" id="rMode">Képes lista</button></div></div>
+<div id="rEmpty" hidden>Nincs találat. <button class="under" id="rReset">Összes munka</button></div>
+<div id="rGallery" hidden></div><div class="refStage" id="refStage">
 <div id="mapHome">
 <div id="refMap" role="region" aria-label="Munkák térképe" tabindex="0">
 <div id="refTerrain" aria-hidden="true"></div><div id="refTiles" aria-hidden="true"></div>
@@ -467,7 +501,7 @@ body{overflow-wrap:break-word}
 <article class="refCard" aria-live="polite" aria-atomic="true">
 <button type="button" id="refPicture" aria-label="A fotó és a munka részleteinek megnyitása" aria-haspopup="dialog">
 <span id="refShot"></span><span class="refExpand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></button>
-<div class="refInfo"><div class="refMeta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><strong id="refTown"></strong><span id="refType"></span></div>
+<div class="rNav"><button id="rLeft" aria-label="Előző referencia">←</button><span id="rIndex"></span><button id="rRight" aria-label="Következő referencia">→</button></div><div class="refInfo"><div class="refMeta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><strong id="refTown"></strong><span id="refType"></span></div>
 <h3 id="refTitle">Új családi ház</h3><div class="refClient" id="refClient">Kiss Máté</div><p id="refBody"></p>
 <div id="refFeedback"><div class="refStars" id="refStars"><span aria-hidden="true"></span><small></small></div>
 <blockquote id="refQuote"></blockquote><cite id="refBy"></cite></div>
@@ -491,9 +525,10 @@ body{overflow-wrap:break-word}
 <div><p>Gyárakban, szállodákban és egy metróvonal fejlesztésén is dolgoztunk. Egy családi házban a mindennapi apróságokon érzed igazán, hogy jól sikerült a munka.</p><p>Le tudod kapcsolni a lámpát az ágyból? Van konnektor ott, ahol a porszívót töltöd? Ezeket a kérdéseket még a falak vésése előtt feltesszük.</p>
 <a class="under" href="#kapcsolat">Beszéljünk a terveidről</a></div>
 </div></section>
-</main>
+<div class="wrap" id="rHistory"><details class="rMore" id="gazsivill"><summary>Bemutatkozás · A Gazsivill története</summary><p>Gazsi Ferenc családi vállalkozásának bemutatkozásából</p><p>Családi vállalkozásunk fő tevékenysége a villanyszerelés és az épületvillamossági kivitelezés. Több mint 20 éves tapasztalattal és számos referenciánkkal garantáljuk a minőségi, pontos munkavégzést.</p><p>Folyamatosan növekszik a megrendeléseink száma, így egyre több helyszínen dolgozunk Budapesten és vidéken, a családi házak újrakábelezésétől a több tízezer négyzetméteres csarnokok villanyszereléséig. Szakképzett, gyakorlott villanyszerelőinknek köszönhetően a kivitelezés tervszerűen, a megrendelő igényei szerint történik.</p></details>
+<details class="rMore"><summary>Állásajánlat · Gazsivill-archívum</summary><p>A korábbi felhívás szövegéből</p><p>„Folyamatosan várjuk szakképzett villanyszerelők jelentkezését, hiszen egész évben tudunk munkát biztosítani Budapesten, illetve vidéken is.”</p><a class="under" href="mailto:info@gvest.hu?subject=Álláslehetőség">Érdeklődés az aktuális lehetőségekről</a></details></div></main>
 <footer id="kapcsolat">
-<div class="wrap"><div class="footTop"><div><div class="eyebrow">Kapcsolat</div><h2>Mit tervezel<em>?</em></h2>
+<div class="wrap"><div class="footTop"><div><div class="eyebrow">Kapcsolat</div><h2>Mit tervezel<em>?</em></h2><p style="margin-top:16px">Lépjen velünk kapcsolatba, ha kérdése, kérése van, vagy ajánlatot szeretne kérni.</p>
 <button class="cta" type="button" data-request="current">Ajánlatot kérek</button></div>
 <div class="contacts"><a href="tel:+36304390364">+36 30 439 0364</a><small>Telefonon 8 és 16 óra között</small><a href="mailto:info@gvest.hu">info@gvest.hu</a></div>
 </div>
@@ -541,8 +576,8 @@ body{overflow-wrap:break-word}
 <div class="viewer"></div><div class="chooser" role="group" aria-label="Szolgáltatásfotók"></div>
 </dialog>
 <dialog id="refViewer" aria-labelledby="refCaption"><div class="refViewHead"><span id="refCaption"></span><button aria-label="Referencia bezárása" type="button" class="refExit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M5 19 19 5"/></svg></button></div>
-<div id="refBig"></div><div id="refDetail"></div>
-<div class="refViewFoot"><a id="refCredit" rel="noopener noreferrer" target="_blank"></a><button type="button" id="refNext" class="under" hidden>Következő munka</button></div></dialog>
+<select id="rHere" aria-label="Munkák a jelölőnél" hidden></select><div id="refBig"></div><div id="refDetail"></div>
+<div class="refViewFoot"><a id="refCredit" rel="noopener noreferrer" target="_blank"></a><a id="rLicense" target="_blank" rel="noopener" hidden>Licenc</a><button type="button" id="refNext" class="under" hidden>Következő munka</button></div></dialog>
 <dialog id="refEdit" aria-labelledby="refEditTitle"><div class="dialogBody">
 <button type="button" class="close refExit" aria-label="Referenciapróba bezárása"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M5 19 19 5"/></svg></button>
 <h2 id="refEditTitle">Saját referencia<em>.</em></h2>
@@ -806,9 +841,9 @@ $('#copy').onclick=async()=>{
 
 /* Településszintű referenciák. A helyi próba csak a lap bezárásáig él. */
 (()=>{
-const jobs=[{"city":"Jászberény","kind":0,"name":"Új családi ház","customer":"Kiss Máté","about":"A ház teljes villanyszerelését mi végeztük, az alapszereléstől a kapcsolók és a konnektorok felszereléséig.","slug":"jaszbereny","lat":47.5,"lng":19.91,"score":null,"author":"","review":"","image":"https://images.pexels.com/photos/13752348/pexels-photo-13752348.jpeg?auto=compress&dpr=1&h=750&w=1260","illustration":true,"credit":"Gustavo Galeano Maz · Pexels","source":"https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/"}];
+let jobs=[{"city":"Jászberény","kind":0,"name":"Új családi ház","customer":"Kiss Máté","about":"A ház teljes villanyszerelését mi végeztük, az alapszereléstől a kapcsolók és a konnektorok felszereléséig.","slug":"jaszbereny","lat":47.5,"lng":19.91,"score":null,"author":"","review":"","image":"https://images.pexels.com/photos/13752348/pexels-photo-13752348.jpeg?auto=compress&dpr=1&h=750&w=1260","illustration":true,"credit":"Gustavo Galeano Maz · Pexels","source":"https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/","cats":["Lakossági"]},{"name":"Egis gyógyszergyár","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-egis-gyogyszergyar","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/11589208/pexels-photo-11589208.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/work-in-a-lab-11589208/"},{"name":"Dagály Uszodakomplexum","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-dagaly-uszodakomplexum","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Duna_Ar%C3%A9na_%28Budapest%2C_HUN%29.jpg/960px-Duna_Ar%C3%A9na_%28Budapest%2C_HUN%29.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/b/b8/Duna_Ar%C3%A9na_%28Budapest%2C_HUN%29.jpg","source":"https://commons.wikimedia.org/wiki/File:Duna_Aréna_(Budapest,_HUN).jpg","credit":"Christo · Wikimedia Commons · CC BY-SA 4.0","license":"https://creativecommons.org/licenses/by-sa/4.0/","backup":"https://images.pexels.com/photos/15962748/pexels-photo-15962748/free-photo-of-view-of-people-swimming-in-an-olympic-swimming-pool.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/view-of-people-swimming-in-an-olympic-swimming-pool-15962748/"},{"name":"Richter gyógyszergyár","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-richter-gyogyszergyar","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/37650270/pexels-photo-37650270/free-photo-of-pharmaceutical-production-line-in-action.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/pharmaceutical-production-line-in-action-37650270/"},{"name":"MOM Park","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-mom-park","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/MOM_Park_Archer%2C_2016_Budapest.jpg/960px-MOM_Park_Archer%2C_2016_Budapest.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/d/d9/MOM_Park_Archer%2C_2016_Budapest.jpg","source":"https://commons.wikimedia.org/wiki/File:MOM_Park_Archer,_2016_Budapest.jpg","credit":"Globetrotter19 · Wikimedia Commons · CC BY-SA 3.0","license":"https://creativecommons.org/licenses/by-sa/3.0/","backup":"https://images.pexels.com/photos/39962496/pexels-photo-39962496/free-photo-of-modern-shopping-mall-interior-with-escalators.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/modern-shopping-mall-interior-with-escalators-39962496/"},{"name":"Ázsia Center","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-azsia-center","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/19693411/pexels-photo-19693411/free-photo-of-people-in-a-shopping-mall.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/people-in-a-shopping-mall-19693411/"},{"name":"Samsung üzem","city":"Göd","lat":47.69,"lng":19.13,"kind":5,"slug":"god-samsung-uzem","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/5953729/pexels-photo-5953729.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/an-industrial-machine-in-a-factory-5953729/"},{"name":"Ferihegy I.","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-ferihegy-i","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/004l_Ferihegy_1_termin%C3%A1l.jpg/960px-004l_Ferihegy_1_termin%C3%A1l.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/d/dd/004l_Ferihegy_1_termin%C3%A1l.jpg","source":"https://commons.wikimedia.org/wiki/File:004l_Ferihegy_1_terminál.jpg","credit":"Rimanóczyjeno · Wikimedia Commons · CC BY-SA 2.5","license":"https://creativecommons.org/licenses/by-sa/2.5/","backup":"https://images.pexels.com/photos/4401167/pexels-photo-4401167.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/terminal-at-airport-4401167/"},{"name":"Bosch csarnok","city":"Hatvan","lat":47.67,"lng":19.68,"kind":5,"slug":"hatvan-bosch-csarnok","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/34221993/pexels-photo-34221993/free-photo-of-industrial-manufacturing-assembly-line-equipment.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/industrial-manufacturing-assembly-line-equipment-34221993/"},{"name":"Tesco áruház","city":"Dunakeszi","lat":47.63,"lng":19.14,"kind":5,"slug":"dunakeszi-tesco-aruhaz","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/30684941/pexels-photo-30684941/free-photo-of-shopping-in-a-vibrant-grocery-aisle.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/shopping-in-a-vibrant-grocery-aisle-30684941/"},{"name":"Tesco áruház","city":"Szolnok","lat":47.17,"lng":20.18,"kind":5,"slug":"szolnok-tesco-aruhaz","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/7451955/pexels-photo-7451955.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/shelves-with-assorted-products-in-supermarket-7451955/"},{"name":"Tesco áruház","city":"Pilis","lat":47.29,"lng":19.55,"kind":5,"slug":"pilis-tesco-aruhaz","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/grocery-store-264636/"},{"name":"Tesco áruház","city":"Hatvan","lat":47.67,"lng":19.68,"kind":5,"slug":"hatvan-tesco-aruhaz","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/11911840/pexels-photo-11911840.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/fresh-fruits-inside-a-11911840/"},{"name":"Corvin köz Irodaház","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-corvin-koz-irodahaz","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/17097090/pexels-photo-17097090/free-photo-of-modern-office-building.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/modern-office-building-17097090/"},{"name":"Hotel Aquarell ★★★★","city":"Cegléd","lat":47.17,"lng":19.8,"kind":5,"slug":"cegled-hotel-aquarell","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/40495413/pexels-photo-40495413/free-photo-of-elegant-hotel-lobby-with-artwork-and-chandelier.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/elegant-hotel-lobby-with-artwork-and-chandelier-40495413/"},{"name":"CIB Bank","city":"Cegléd","lat":47.17,"lng":19.8,"kind":5,"slug":"cegled-cib-bank","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Dwelling_building._Listed_ID_-1493._CIB._-_8.%2C_Szabads%C3%A1g_Sq.%2C_Cegl%C3%A9d.JPG/960px-Dwelling_building._Listed_ID_-1493._CIB._-_8.%2C_Szabads%C3%A1g_Sq.%2C_Cegl%C3%A9d.JPG","original":"https://upload.wikimedia.org/wikipedia/commons/0/07/Dwelling_building._Listed_ID_-1493._CIB._-_8.%2C_Szabads%C3%A1g_Sq.%2C_Cegl%C3%A9d.JPG","source":"https://commons.wikimedia.org/wiki/File:Dwelling_building._Listed_ID_-1493._CIB._-_8.,_Szabadság_Sq.,_Cegléd.JPG","credit":"Globetrotter19 · Wikimedia Commons · CC BY-SA 3.0","license":"https://creativecommons.org/licenses/by-sa/3.0/","backup":"https://images.pexels.com/photos/36653828/pexels-photo-36653828/free-photo-of-modern-glass-architecture-of-bpr-bank-building.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/modern-glass-architecture-of-bpr-bank-building-36653828/"},{"name":"CIB Bank","city":"Kiskunfélegyháza","lat":46.71,"lng":19.85,"kind":5,"slug":"kiskunfelegyhaza-cib-bank","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/36700339/pexels-photo-36700339/free-photo-of-modern-blurred-office-lobby-with-green-chairs.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/modern-blurred-office-lobby-with-green-chairs-36700339/"},{"name":"Parkettaüzem","city":"Kecskemét","lat":46.91,"lng":19.69,"kind":5,"slug":"kecskemet-parkettauzem","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/12278591/pexels-photo-12278591.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/wood-in-factory-12278591/"},{"name":"Praktiker","city":"Szolnok","lat":47.17,"lng":20.18,"kind":5,"slug":"szolnok-praktiker","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/38575493/pexels-photo-38575493/free-photo-of-diverse-range-of-hardware-tools-displayed-in-store.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/diverse-range-of-hardware-tools-displayed-in-store-38575493/"},{"name":"Infineon","city":"Cegléd","lat":47.17,"lng":19.8,"kind":5,"slug":"cegled-infineon","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/5554948/pexels-photo-5554948.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/production-line-of-computer-elements-5554948/"},{"name":"Lidl áruház","city":"Gödöllő","lat":47.6,"lng":19.35,"kind":5,"slug":"godollo-lidl-aruhaz","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/16211537/pexels-photo-16211537/free-photo-of-shelves-in-grocery-store.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/shelves-in-grocery-store-16211537/"},{"name":"Modime","city":"Mezőkövesd","lat":47.81,"lng":20.57,"kind":5,"slug":"mezokovesd-modime","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/18341389/pexels-photo-18341389/free-photo-of-industrial-machinery-in-factory.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/industrial-machinery-in-factory-18341389/"},{"name":"Mercedes gyár","city":"Kecskemét","lat":46.91,"lng":19.69,"kind":5,"slug":"kecskemet-mercedes-gyar","cats":["Erősáram","Gyengeáram"],"about":"Erősáramú villanyszerelési kivitelezések\nGyengeáramú kivitelezések – kamera, riasztó, számítógépes hálózatok","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Mercedes_benz_manufacturing_hungary_kft.jpg/960px-Mercedes_benz_manufacturing_hungary_kft.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/d/d7/Mercedes_benz_manufacturing_hungary_kft.jpg","source":"https://commons.wikimedia.org/wiki/File:Mercedes_benz_manufacturing_hungary_kft.jpg","credit":"Horsee · Wikimedia Commons · CC BY-SA 4.0","license":"https://creativecommons.org/licenses/by-sa/4.0/","backup":"https://images.pexels.com/photos/19784853/pexels-photo-19784853/free-photo-of-cars-in-a-factory-in-black-and-white.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/cars-in-a-factory-in-black-and-white-19784853/"},{"name":"Il Bacio di Stile luxusáruház","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-il-bacio-di-stile-luxusaruhaz","cats":["Erősáram","Gyengeáram"],"about":"Erősáramú villanyszerelési kivitelezések\nGyengeáramú kivitelezések – kamera, riasztó, számítógépes hálózatok","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/21294230/pexels-photo-21294230/free-photo-of-luxury-clothing-store-interior.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/luxury-clothing-store-interior-21294230/"},{"name":"Új Ferencvárosi Stadion","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-uj-ferencvarosi-stadion","cats":["Erősáram","Gyengeáram"],"about":"Erősáramú villanyszerelési kivitelezések\nGyengeáramú kivitelezések – kamera, riasztó, számítógépes hálózatok","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Groupama_Arena_Budapest.jpg/960px-Groupama_Arena_Budapest.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/1/1d/Groupama_Arena_Budapest.jpg","source":"https://commons.wikimedia.org/wiki/File:Groupama_Arena_Budapest.jpg","credit":"Michał Bulsa · Wikimedia Commons · CC BY-SA 4.0","license":"https://creativecommons.org/licenses/by-sa/4.0/","backup":"https://images.pexels.com/photos/270085/pexels-photo-270085.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/soccer-stadium-270085/"},{"name":"Árkád bevásárlóközpont","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-arkad-bevasarlokozpont","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Budapest%2C_%C3%96rs_vez%C3%A9r_tere%2C_%C3%81rk%C3%A1d.jpg/960px-Budapest%2C_%C3%96rs_vez%C3%A9r_tere%2C_%C3%81rk%C3%A1d.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/b/b0/Budapest%2C_%C3%96rs_vez%C3%A9r_tere%2C_%C3%81rk%C3%A1d.jpg","source":"https://commons.wikimedia.org/wiki/File:Budapest,_Örs_vezér_tere,_Árkád.jpg","credit":"Random photos 1989 · Wikimedia Commons · CC BY-SA 4.0","license":"https://creativecommons.org/licenses/by-sa/4.0/","backup":"https://images.pexels.com/photos/37274790/pexels-photo-37274790/free-photo-of-modern-shopping-mall-interior-with-glass-roof.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/modern-shopping-mall-interior-with-glass-roof-37274790/"},{"name":"ZF Lenksysteme Hungária kormányműgyár","city":"Maklár","lat":47.81,"lng":20.41,"kind":5,"slug":"maklar-zf-lenksysteme-hungaria-kormanymugyar","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/19233057/pexels-photo-19233057/free-photo-of-assembling-machines-in-factory.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/assembling-machines-in-factory-19233057/"},{"name":"Az 1-es villamos megállói","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-az-1-es-villamos-megalloi","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/1-es_villamos_az_%C3%81rp%C3%A1d_h%C3%ADdi_metr%C3%B3%C3%A1llom%C3%A1sn%C3%A1l.jpg/960px-1-es_villamos_az_%C3%81rp%C3%A1d_h%C3%ADdi_metr%C3%B3%C3%A1llom%C3%A1sn%C3%A1l.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/4/41/1-es_villamos_az_%C3%81rp%C3%A1d_h%C3%ADdi_metr%C3%B3%C3%A1llom%C3%A1sn%C3%A1l.jpg","source":"https://commons.wikimedia.org/wiki/File:Az_1-es_villamo_az_Árpád_hídi_metrómegállónál.jpg","credit":"Teemeah · Wikimedia Commons · CC BY-SA 3.0","license":"https://creativecommons.org/licenses/by-sa/3.0/","backup":"https://images.pexels.com/photos/26737236/pexels-photo-26737236/free-photo-of-a-yellow-tram-in-budapest-hungary.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/a-yellow-tram-in-budapest-hungary-26737236/"},{"name":"Praktiker","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-praktiker","cats":["Erősáram"],"about":"Erősáramú villanyszerelési kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Praktiker_hardware_store%2C_2017_Ferencv%C3%A1ros.jpg/960px-Praktiker_hardware_store%2C_2017_Ferencv%C3%A1ros.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/5/57/Praktiker_hardware_store%2C_2017_Ferencv%C3%A1ros.jpg","source":"https://commons.wikimedia.org/wiki/File:Praktiker_hardware_store,_2017_Ferencváros.jpg","credit":"Globetrotter19 · Wikimedia Commons · CC BY-SA 3.0","license":"https://creativecommons.org/licenses/by-sa/3.0/","backup":"https://images.pexels.com/photos/38575493/pexels-photo-38575493/free-photo-of-diverse-range-of-hardware-tools-displayed-in-store.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/diverse-range-of-hardware-tools-displayed-in-store-38575493/"},{"name":"Jászapáti Általános és Alapfokú Művészeti Iskola","city":"Jászapáti","lat":47.51,"lng":20.14,"kind":4,"slug":"jaszapati-jaszapati-altalanos-es-alapfoku-muveszeti-iskola","cats":["Gyengeáram"],"about":"Gyengeáramú kivitelezések – kamera, riasztó, számítógépes hálózatok","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/30520306/pexels-photo-30520306/free-photo-of-empty-school-corridor-with-natural-light.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/empty-school-corridor-with-natural-light-30520306/"},{"name":"Batthyány Ilona Általános Iskola","city":"Budapest","lat":47.5,"lng":19.04,"kind":5,"slug":"budapest-batthyany-ilona-altalanos-iskola","cats":["Egyéb"],"about":"Egyéb kivitelezések","archive":true,"illustration":true,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/%C3%81ltal%C3%A1nos_Iskola%2C_f%C5%91%C3%A9p%C3%BClet%2C_2019_Cinkota.jpg/960px-%C3%81ltal%C3%A1nos_Iskola%2C_f%C5%91%C3%A9p%C3%BClet%2C_2019_Cinkota.jpg","original":"https://upload.wikimedia.org/wikipedia/commons/3/30/%C3%81ltal%C3%A1nos_Iskola%2C_f%C5%91%C3%A9p%C3%BClet%2C_2019_Cinkota.jpg","source":"https://commons.wikimedia.org/wiki/File:Általános_Iskola,_főépület,_2019_Cinkota.jpg","credit":"Globetrotter19 · Wikimedia Commons · CC BY-SA 3.0","license":"https://creativecommons.org/licenses/by-sa/3.0/","backup":"https://images.pexels.com/photos/37137233/pexels-photo-37137233/free-photo-of-modern-school-building-in-shanghai-china.jpeg?auto=compress&cs=tinysrgb&w=960","backupCredit":"https://www.pexels.com/photo/modern-school-building-in-shanghai-china-37137233/"},{"name":"Tájház","city":"Jánoshida","lat":47.38,"lng":20.06,"kind":5,"slug":"janoshida-tajhaz","cats":["Egyéb"],"about":"Egyéb kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/32589969/pexels-photo-32589969/free-photo-of-rustic-door-of-a-traditional-hungarian-farmhouse.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/rustic-door-of-a-traditional-hungarian-farmhouse-32589969/"},{"name":"Uszoda","city":"Szolnok","lat":47.17,"lng":20.18,"kind":5,"slug":"szolnok-uszoda","cats":["Egyéb"],"about":"Egyéb kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/24441673/pexels-photo-24441673/free-photo-of-a-swimming-pool.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/a-swimming-pool-24441673/"},{"name":"Református Iskola","city":"Szentendre","lat":47.67,"lng":19.07,"kind":5,"slug":"szentendre-reformatus-iskola","cats":["Egyéb"],"about":"Egyéb kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/10127240/pexels-photo-10127240.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/classroom-in-school-10127240/"},{"name":"Családi és panelházak","city":"Több helyszín","lat":null,"lng":null,"kind":0,"slug":"tobb-helyszin-csaladi-es-panelhazak","cats":["Egyéb"],"about":"Egyéb kivitelezések","archive":true,"illustration":true,"image":"https://images.pexels.com/photos/32362634/pexels-photo-32362634/free-photo-of-historic-european-apartment-buildings-in-cityscape.jpeg?auto=compress&cs=tinysrgb&w=960","credit":"Pexels · kép forrása","source":"https://www.pexels.com/photo/historic-european-apartment-buildings-in-cityscape-32362634/"}];
 const liveCount=jobs.length, services=articles.map(a=>a.querySelector('.eyebrow').textContent.trim());
-const towns={"Jászberény":[47.50,19.91],"Jánoshida":[47.38,20.06],"Jászalsószentgyörgy":[47.37,20.10],"Jászboldogháza":[47.37,20.00],"Jászapáti":[47.51,20.14],"Jászárokszállás":[47.64,19.98],"Jászfényszaru":[47.57,19.72],"Jászjákóhalma":[47.52,20.00],"Jászladány":[47.37,20.17],"Jásztelek":[47.48,20.00],"Alattyán":[47.43,20.04],"Hatvan":[47.67,19.68],"Gyöngyös":[47.78,19.93],"Szolnok":[47.17,20.18],"Nagykáta":[47.42,19.74],"Budapest":[47.50,19.04],"Gödöllő":[47.60,19.35],"Heves":[47.60,20.28],"Cegléd":[47.17,19.80],"Törökszentmiklós":[47.17,20.42],"Abony":[47.19,20.00],"Füzesabony":[47.75,20.42],"Eger":[47.90,20.38],"Kecskemét":[46.91,19.69],"Debrecen":[47.53,21.63],"Miskolc":[48.10,20.78],"Szeged":[46.25,20.15],"Vác":[47.78,19.13],"Salgótarján":[48.10,19.80],"Kisköre":[47.50,20.50],"Tiszafüred":[47.62,20.76],"Monor":[47.35,19.45],"Pásztó":[47.92,19.70]};
+const towns={"Jászberény":[47.5,19.91],"Jánoshida":[47.38,20.06],"Jászalsószentgyörgy":[47.37,20.1],"Jászboldogháza":[47.37,20],"Jászapáti":[47.51,20.14],"Jászárokszállás":[47.64,19.98],"Jászfényszaru":[47.57,19.72],"Jászjákóhalma":[47.52,20],"Jászladány":[47.37,20.17],"Jásztelek":[47.48,20],"Alattyán":[47.43,20.04],"Hatvan":[47.67,19.68],"Gyöngyös":[47.78,19.93],"Szolnok":[47.17,20.18],"Nagykáta":[47.42,19.74],"Budapest":[47.5,19.04],"Gödöllő":[47.6,19.35],"Heves":[47.6,20.28],"Cegléd":[47.17,19.8],"Törökszentmiklós":[47.17,20.42],"Abony":[47.19,20],"Füzesabony":[47.75,20.42],"Eger":[47.9,20.38],"Kecskemét":[46.91,19.69],"Debrecen":[47.53,21.63],"Miskolc":[48.1,20.78],"Szeged":[46.25,20.15],"Vác":[47.78,19.13],"Salgótarján":[48.1,19.8],"Kisköre":[47.5,20.5],"Tiszafüred":[47.62,20.76],"Monor":[47.35,19.45],"Pásztó":[47.92,19.7],"Göd":[47.69,19.13],"Dunakeszi":[47.63,19.14],"Pilis":[47.29,19.55],"Kiskunfélegyháza":[46.71,19.85],"Mezőkövesd":[47.81,20.57],"Maklár":[47.81,20.41],"Szentendre":[47.67,19.07]};
 const map=$('#refMap'), tiles=$('#refTiles'), pins=$('#refPins'), backdrop=$('#refTerrain'), select=$('#refSelect'), viewer=$('#refViewer'), edit=$('#refEdit'), place=$('#refPlace'), editor=$('#refForm');
 const screenPt=({lat,lng})=>[(lng+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), span=()=>256*2**z;
@@ -859,7 +894,9 @@ function placeTiles(){
 function drawPins(){
  const {at}=geoFrame(),groups=new Map();
  (picking?(picked?[{...picked,city:place.value.trim()||'Kijelölt hely'}]:[]):jobs).forEach((r,i)=>{
- const key=r.lat+','+r.lng;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i)
+ if(!r.lat)return;
+ const [x,y]=at(r);let key=[...groups.keys()].find(p=>Math.abs(p[0]-x)<43&&Math.abs(p[1]-y)<47);
+ if(!key){key=[x,y];groups.set(key,[])}groups.get(key).push(i)
  });
  pins.replaceChildren();
  for(const ids of groups.values()){
@@ -867,7 +904,8 @@ function drawPins(){
  const pin=make(picking?'div':'button','refPin'+(picking||ids.includes(active)?' selected':''));
  const label=r.city+(ids.length>1?' · '+ids.length:'');
  pin.innerHTML='<svg viewBox="0 0 42 48" aria-hidden="true"><path d="M21 46C17 42 2 29 2 21a19 19 0 1 1 38 0c0 8-15 21-19 25Z" fill="currentColor" stroke="white" stroke-width="2.5"/><path d="M23 7 11 23h9l-2 11 13-17h-9Z" fill="white"/></svg>';
- pin.prepend(make('span','',label));xy(pin,...at(r));
+ if(ids.length>1){pin.classList.add('many');pin.replaceChildren(make('b','',ids.length))}
+ pin.prepend(make('span','',label));xy(pin,...(picking?at(r):at(jobs[ids[0]])));
  if(!picking){pin.type='button';pin.setAttribute('aria-haspopup','dialog');pin.setAttribute('aria-label',label+' – '+r.name+' megnyitása');pin.onclick=()=>openRef(current,ids)}
  pins.append(pin)
  }
@@ -877,7 +915,7 @@ function drawMap(){
 }
 function fit(){
  let list=picking?[picked||jobs[active]]:jobs;
- const pts=list.map(screenPt),mins=[0,1].map(i=>Math.min(...pts.map(p=>p[i]))),maxs=[0,1].map(i=>Math.max(...pts.map(p=>p[i])));
+ list=list.filter(r=>r.lat);if(!list.length){pins.replaceChildren();return}const pts=list.map(screenPt),mins=[0,1].map(i=>Math.min(...pts.map(p=>p[i]))),maxs=[0,1].map(i=>Math.max(...pts.map(p=>p[i])));
  centre=mins.map((p,i)=>(p+maxs[i])/2);z=9;
  while(z>6&&((maxs[0]-mins[0])*span()>map.clientWidth-163||(maxs[1]-mins[1])*span()>map.clientHeight-158))z--;
  for(const [k,im] of tileStore)if(im.dataset.error){im.remove();tileStore.delete(k)}
@@ -915,22 +953,58 @@ else window.addEventListener('resize',drawMap);
 if('IntersectionObserver' in window)new IntersectionObserver(items=>{visible=items[0].isIntersecting;if(visible)placeTiles()}).observe(map);
 
 
+
+let cat='Mind', grid=false;
+const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const pool=jobs.slice(), query=$('#rQ'),gallery=$('#rGallery');
+const matches=(r,c)=>c==='Mind'||(r.cats||['Saját próba']).includes(c);
+function refresh(reset=false){
+ if(reset){cat='Mind';query.value='';grid=false}
+ const q=norm(query.value.trim()).split(/\s+/);
+ const allMatches=pool.filter(r=>{const desc=norm([r.city,r.name,r.customer,r.about,r.cats,r.archive?'Gazsivill':'GVEST'].join(' '));return q.every(s=>desc.includes(s))});
+ const last=jobs[active];jobs=allMatches.filter(r=>matches(r,cat));active=Math.max(0,jobs.indexOf(last));
+ const found=jobs.length>0,photos=grid||!jobs.some(r=>r.lat);
+ $('#refStage').hidden=photos||!found;$('#rEmpty').hidden=found;gallery.hidden=!photos||!found;
+ $('#rMode').textContent=photos?'Térkép':'Képes lista';
+ $('#rMode').hidden=!jobs.some(r=>r.lat);$('.refChoose').hidden=photos||!found;
+ $('#rCats').replaceChildren(...['Mind','Erősáram','Gyengeáram','Egyéb','Lakossági',...(pool.length>liveCount?['Saját próba']:[])].map(c=>{
+ const b=make('button','',c);b.append(make('small','',allMatches.filter(j=>matches(j,c)).length));b.setAttribute('aria-pressed',String(c===cat));b.onclick=()=>{cat=c;refresh();$('#rCats [aria-pressed=true]').focus({preventScroll:true})};return b
+ }));
+ gallery.replaceChildren();
+ if(!found)return;
+ if(photos)jobs.forEach((j,i)=>{
+ const b=make('button','rThumb'),frame=make('span','rFrame');picture(frame,j);b.append(frame,make('small','',j.city),make('strong','',j.name));b.onclick=()=>openRef(i,jobs.map((_,k)=>k));gallery.append(b)
+ });
+ update();if(!photos)fit()
+}
+function step(n){
+ active=(active+n+jobs.length)%jobs.length;update();fit()
+}
+$('#rMode').onclick=()=>{grid=!grid;refresh()};
+$('#rReset').onclick=()=>refresh(true);query.oninput=()=>refresh();
+$('#rLeft').onclick=()=>step(-1);$('#rRight').onclick=()=>step(1);
+
 function picture(target,r){
  target.replaceChildren();
  const badge=make('span','refBadge',r.local?(r.image?'Saját próba':'Saját próba · Illusztráció'):'Illusztráció');
  const fallback=()=>{target.prepend(make('span','photo p'+r.kind));if(!badge.isConnected)target.append(badge);if(target.id==='refBig')$('#refCredit').hidden=true};
  if(r.image){
-  const photo=new Image();photo.alt=r.illustration?'Kivilágított modern ház alkonyatkor – illusztráció':r.name;
-  photo.decoding='async';photo.referrerPolicy='no-referrer';if(target.id==='refShot')photo.loading='lazy';
-  photo.onerror=()=>{if(photo.parentNode===target){photo.remove();fallback()}};
+  const photo=new Image();photo.alt=r.archive?r.name+' – illusztráció':r.illustration?'Kivilágított modern ház alkonyatkor – illusztráció':r.name;
+  photo.decoding='async';photo.referrerPolicy='no-referrer';if(target.id!=='refBig')photo.loading='lazy';
+  let options=[r.original,r.backup].filter(Boolean);
+ photo.onerror=()=>{if(photo.parentNode!==target)return;
+ if(options.length){const src=options.shift();if(src===r.backup&&target.id==='refBig'){$('#refCredit').href=r.backupCredit;$('#refCredit').textContent='Pexels';$('#rLicense').hidden=true}photo.src=src;return}
+ photo.remove();fallback();if(target.id==='refBig')$('#rLicense').hidden=true};
   photo.src=r.image;target.append(photo)
  }else fallback();
  if(r.illustration||r.local)target.append(badge)
 }
 function update(){
  const r=jobs[active];select.replaceChildren(...jobs.map((j,i)=>new Option((j.local?'Próba · ':'')+j.city+' – '+j.name+(j.customer?' · '+j.customer:''),String(i))));
- select.value=String(active);$('.refChoose').hidden=jobs.length===1;
- $('#refTown').textContent=r.city;$('#refType').textContent=services[r.kind];
+ select.value=String(active);$('.refChoose').hidden=!gallery.hidden||jobs.length===1;
+ $('#rIndex').textContent=(active+1)+' / '+jobs.length;$('.rNav').hidden=jobs.length===1;
+ $('#refFeedback').hidden=!!r.archive;
+ $('#refTown').textContent=r.city;$('#refType').textContent=r.archive?'Gazsivill · '+r.cats.join(' és '):services[r.kind];
  $('#refTitle').textContent=r.name;$('#refClient').textContent=r.customer||'';$('#refClient').hidden=!r.customer;
  $('#refBody').textContent=r.about;
  $('#refStars').classList.toggle('rated',!!r.score);
@@ -938,15 +1012,18 @@ function update(){
  $('#refStars small').textContent=r.score?r.score+' / 5'+(r.local?' · Próbaértékelés':''):(r.review?'Szöveges értékelés':'Még nincs ügyfélértékelés');
  $('#refQuote').hidden=!r.review;$('#refQuote').textContent=r.review?'„'+r.review+'”':'';
  $('#refBy').hidden=!(r.author&&(r.review||r.score));$('#refBy').textContent=r.author||'';
- $('#refExport').hidden=$('#refClear').hidden=jobs.length===liveCount;
- $('#refDisclaimer').textContent=jobs.length===liveCount?'A jelölő a települést mutatja.':'A saját próbák csak itt láthatók. Frissítéskor törlődnek.';
+ $('#refExport').hidden=$('#refClear').hidden=pool.length===liveCount;
+ $('#refDisclaimer').textContent=pool.length===liveCount?'A térkép településeket jelöl. A képek illusztrációk.':'A saját próbák csak itt láthatók. Frissítéskor törlődnek.';
  picture($('#refShot'),r)
 }
 function openRef(i,group){
  active=i;update();
  const r=jobs[i],credit=$('#refCredit'),next=$('#refNext');
- $('#refCaption').textContent=r.city+(r.local?' · Saját próba':' · GVEST');
+ $('#refCaption').textContent=r.city+(r.local?' · Saját próba':r.archive?' · Gazsivill':' · GVEST');
  credit.hidden=!r.source;credit.textContent=r.credit||'';if(r.source)credit.href=r.source;else credit.removeAttribute('href');
+ $('#rLicense').hidden=!r.license;if(r.license)$('#rLicense').href=r.license;
+ const sel=$('#rHere');sel.hidden=!group||group.length<2;
+ if(!sel.hidden){sel.replaceChildren(...group.map(k=>new Option(jobs[k].city+' · '+jobs[k].name,k)));sel.value=String(i);sel.onchange=()=>openRef(+sel.value,group)}
  picture($('#refBig'),r);
  const details=$('.refCard .refInfo').cloneNode(true);
  details.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -960,11 +1037,11 @@ function openRef(i,group){
 }
 function showLink(){
  const i=jobs.findIndex(j=>j.slug&&location.hash==='#referencia-'+j.slug);
- if(i>=0&&!viewer.open&&!edit.open){active=i;centre=screenPt(jobs[i]);drawMap();$('#referenciak').scrollIntoView({block:'start',behavior:'instant'});openRef(i)}
+ if(i>=0&&!viewer.open&&!edit.open){active=i;if(jobs[i].lat)centre=screenPt(jobs[i]);drawMap();$('#referenciak').scrollIntoView({block:'start',behavior:'instant'});openRef(i)}
 }
 $('#refPicture').onclick=()=>openRef(active,jobs.map((_,i)=>i));
 $('#refRequest').onclick=()=>openQuote(jobs[active].kind);
-select.onchange=()=>{active=Number(select.value);centre=screenPt(jobs[active]);update();drawMap()};
+select.onchange=()=>{active=Number(select.value);update();fit();if(!jobs[active].lat)openRef(active)};
 for(const d of [viewer,edit]){
  d.querySelector('.refExit').onclick=()=>d.close();
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
@@ -1038,21 +1115,21 @@ editor.onsubmit=async e=>{
  const job={name:val('Name'),customer:val('Customer'),kind:+val('Service'),city:val('Place'),about:val('Desc'),...picked,score,review:val('Comment'),author:val('Author'),local:true};
  try{
  job.image=await readPicture($('#refFile').files[0]);if(turn!==revision||!edit.open)return;
- jobs.push(job);active=jobs.length-1;edit.close();if(picking)moveMap(false);
- update();fit();setAddress('referenciak');$('#referenciak').scrollIntoView({block:'start'})
+ pool.push(job);jobs=pool.slice();active=jobs.length-1;edit.close();if(picking)moveMap(false);
+ refresh(true);setAddress('referenciak');$('#referenciak').scrollIntoView({block:'start'})
  }catch{warning.textContent='A kép nem olvasható. Próbálj 25 MB-nál kisebb JPG- vagy PNG-képet.'}
  finally{save.disabled=false}
 };
 $('#refExport').onclick=()=>{
- const data=jobs.slice(liveCount).map(j=>({...j,service:services[j.kind]}));
+ const data=pool.slice(liveCount).map(j=>({...j,service:services[j.kind]}));
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  const link=make('a');link.download='GVEST-referenciak.json';link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),40000)
 };
 $('#refClear').onclick=()=>{
  if(!window.confirm('Törlöd a helyi próbákat? A nyilvános referenciák megmaradnak.'))return;
- jobs.splice(liveCount);active=0;update();fit()
+ pool.splice(liveCount);jobs=pool.slice();active=0;refresh(true)
 };
-update();fit();showLink()
+refresh(true);showLink()
 })();
 
 })();</script>
