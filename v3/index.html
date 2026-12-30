@@ -25,6 +25,8 @@
 .card img{transition:filter .25s}.card:hover img{filter:brightness(.86)}.fallback{background:#122534;color:white;position:relative;overflow:hidden;text-align:center;padding:16px}.fallback:after{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 102% 110%,transparent 0 17px,#fff2 18px 19px);mask-image:linear-gradient(110deg,transparent 35%,#000)}
 @media(max-width:760px){#tools{grid-template-columns:1fr 1fr;gap:8px}#tools input{grid-column:span 2}#result{text-align:right}#mapBtn{margin-bottom:20px}.control{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.control button{font-size:13px}.stage{top:clamp(5px,calc(45svh - 300px),120px)}.intro .link{min-height:38px}.tabs button{font-weight:600}.copy p{min-height:4.5em}.caption button{background:#233544}.filters button{padding:9px 10px}.panel{margin-top:54px}.wrap.refs{padding-bottom:42px}}
 @media(max-height:660px){.stage{top:0}}
+@media(max-width:1100px){.tabs button:nth-child(2){flex:1.4}}
+@media(max-width:760px){.tabs{display:grid;grid-template-columns:1fr max-content 1fr 1fr 1fr;gap:2px}.tabs button:nth-child(2){padding-inline:3px}.tabs button{font-size:clamp(9px,2.85vw,15px)}}
 </style><body><svg width="0" height="0" style="position:absolute"><symbol id="arr" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4H20V19" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
 <header><a href="#" class="logo"><svg viewBox="0 0 50 42" fill="currentColor" aria-hidden="true"><path d="M0 4h11.3l9.1 16.4-5.8 10.1zM15 4h11.3l1.6 3.2-5.6 9.9zM34.8 4h11.7L26.8 39H15z"/></svg>GVEST</a>
 <nav><a href="#haz">Interaktív ház</a><a href="#megoldasok">Szolgáltatások</a><a href="#referenciak">Referenciák</a><a href="#kapcsolat">Kapcsolat</a></nav>
@@ -52,7 +54,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],ar
 menu.onclick=()=>menu.setAttribute('aria-expanded',$('nav').classList.toggle('open'));$('nav').onclick=()=>{if($('nav').classList.contains('open'))menu.click()};
 const steps=[
 ['Mérőhely',14,71,'Mennyi áramra lesz szükség?','Az autótöltő és a hőszivattyú is számít. Már a mérőhely kialakításánál végigvesszük, mi működhet egyszerre.','Áram útja','M241 668V790H840V648H1080V530'],
-['Világítás',24,53,'Hol legyen a kapcsoló?','A bútorok helye alapján tervezzük meg a dugaljakat és a lámpákat. A csövezéstől az utolsó kapcsolóig mi végezzük a szerelést.','Ház fényei','M241 668V565H368V500M368 565H640V704'],
+['Épületvillamosság',24,53,'Hol legyen a kapcsoló?','A bútorok helye alapján tervezzük meg a dugaljakat és a lámpákat. A csövezéstől az utolsó kapcsolóig mi végezzük a szerelést.','Ház fényei','M241 668V565H368V500M368 565H640V704'],
 ['Napelem',51,30,'Mi marad estére?','Napközben a tetőn termelt áramot használhatod. A felesleget akkumulátorban tárolhatod az esti fogyasztáshoz.','Panelek','M855 286V369H978V554H918'],
 ['Autótöltő',79,66,'Hazajössz, és töltesz.','A töltőt oda szereljük, ahol parkolsz. Terhelésmegosztással az autó töltése igazodhat a ház pillanatnyi fogyasztásához.','Autó a beállón','M1082 529Q1076 655 1120 669T1242 714Q1290 729 1294 617'],
 ['Védelem',86,43,'Ki jár a bejáratnál?','A kamera a bejárót figyeli, a riasztó a nyílászárókat védi. A telefonodon akkor is ellenőrizheted a házat, ha úton vagy.','Védelmi zónák','']
