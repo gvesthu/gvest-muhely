@@ -410,6 +410,15 @@ body{overflow-wrap:break-word}
 .rNav button{height:40px;width:40px}.refPin.many span{display:none}.many b{height:35px;width:35px}
 }
 @media(max-width:360px){#rGallery{grid-template-columns:100%}.rFrame{aspect-ratio:1.8}}
+#mapHome{min-height:426px}#mapTools{top:auto;bottom:15px}
+.refPin.dense:not(.many){transform:translate(-50%,-50%);min-height:39px}
+.refPin.dense:not(.many) svg{width:29px;height:34px}
+.refPin.dense>span{display:none;position:absolute;bottom:100%;margin-bottom:3px}
+.refPin.dense:hover>span,.refPin.dense:focus-visible>span{display:block}
+.refPin.dense:hover,.refPin.dense:focus-visible{z-index:5}
+.refPin.dense:not(.many):after{display:none}
+#rCats small{margin-left:5px}#rCats{gap:0 16px}
+@media(max-width:740px){#mapHome{height:426px}#rCats{gap:0 13px}#mapTools{bottom:24px;left:8px}#mapTools button{height:39px;width:39px}}
 </style>
 </head>
 <body id="eleje">
@@ -902,7 +911,9 @@ function drawPins(){
  for(const ids of groups.values()){
  const current=ids.includes(active)?active:ids[0],r=picking?{...picked,city:place.value.trim()||'Kijelölt hely'}:jobs[current];
  const pin=make(picking?'div':'button','refPin'+(picking||ids.includes(active)?' selected':''));
- const label=r.city+(ids.length>1?' · '+ids.length:'');
+ const cities=[...new Set(ids.map(i=>picking?r.city:jobs[i].city))];
+ const label=(cities.length>1?cities[0]+' környéke':r.city)+(ids.length>1?' · '+ids.length:'');
+ if(!picking&&groups.size>1)pin.classList.add('dense');
  pin.innerHTML='<svg viewBox="0 0 42 48" aria-hidden="true"><path d="M21 46C17 42 2 29 2 21a19 19 0 1 1 38 0c0 8-15 21-19 25Z" fill="currentColor" stroke="white" stroke-width="2.5"/><path d="M23 7 11 23h9l-2 11 13-17h-9Z" fill="white"/></svg>';
  if(ids.length>1){pin.classList.add('many');pin.replaceChildren(make('b','',ids.length))}
  pin.prepend(make('span','',label));xy(pin,...(picking?at(r):at(jobs[ids[0]])));
@@ -917,7 +928,7 @@ function fit(){
  let list=picking?[picked||jobs[active]]:jobs;
  list=list.filter(r=>r.lat);if(!list.length){pins.replaceChildren();return}const pts=list.map(screenPt),mins=[0,1].map(i=>Math.min(...pts.map(p=>p[i]))),maxs=[0,1].map(i=>Math.max(...pts.map(p=>p[i])));
  centre=mins.map((p,i)=>(p+maxs[i])/2);z=9;
- while(z>6&&((maxs[0]-mins[0])*span()>map.clientWidth-163||(maxs[1]-mins[1])*span()>map.clientHeight-158))z--;
+ while(z>6&&((maxs[0]-mins[0])*span()>map.clientWidth-61||(maxs[1]-mins[1])*span()>map.clientHeight-101))z--;
  for(const [k,im] of tileStore)if(im.dataset.error){im.remove();tileStore.delete(k)}
  drawMap()
 }
@@ -978,7 +989,7 @@ function refresh(reset=false){
  update();if(!photos)fit()
 }
 function step(n){
- active=(active+n+jobs.length)%jobs.length;update();fit()
+ active=(active+n+jobs.length)%jobs.length;update();if(jobs[active].lat){centre=screenPt(jobs[active]);z=9;drawMap()}else openRef(active)
 }
 $('#rMode').onclick=()=>{grid=!grid;refresh()};
 $('#rReset').onclick=()=>refresh(true);query.oninput=()=>refresh();
@@ -1017,7 +1028,7 @@ function update(){
  picture($('#refShot'),r)
 }
 function openRef(i,group){
- active=i;update();
+ active=i;update();if(jobs[i].lat&&gallery.hidden){centre=screenPt(jobs[i]);z=10;drawMap()}
  const r=jobs[i],credit=$('#refCredit'),next=$('#refNext');
  $('#refCaption').textContent=r.city+(r.local?' · Saját próba':r.archive?' · Gazsivill':' · GVEST');
  credit.hidden=!r.source;credit.textContent=r.credit||'';if(r.source)credit.href=r.source;else credit.removeAttribute('href');
@@ -1037,11 +1048,11 @@ function openRef(i,group){
 }
 function showLink(){
  const i=jobs.findIndex(j=>j.slug&&location.hash==='#referencia-'+j.slug);
- if(i>=0&&!viewer.open&&!edit.open){active=i;if(jobs[i].lat)centre=screenPt(jobs[i]);drawMap();$('#referenciak').scrollIntoView({block:'start',behavior:'instant'});openRef(i)}
+ if(i>=0&&!viewer.open&&!edit.open){active=i;if(jobs[i].lat){centre=screenPt(jobs[i]);z=9}drawMap();$('#referenciak').scrollIntoView({block:'start',behavior:'instant'});openRef(i)}
 }
 $('#refPicture').onclick=()=>openRef(active,jobs.map((_,i)=>i));
 $('#refRequest').onclick=()=>openQuote(jobs[active].kind);
-select.onchange=()=>{active=Number(select.value);update();fit();if(!jobs[active].lat)openRef(active)};
+select.onchange=()=>{active=Number(select.value);update();fit();if(!jobs[active].lat)openRef(active);else{centre=screenPt(jobs[active]);z=10;drawMap()}};
 for(const d of [viewer,edit]){
  d.querySelector('.refExit').onclick=()=>d.close();
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
