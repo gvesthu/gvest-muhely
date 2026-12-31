@@ -1,20 +1,199 @@
-<!doctype html><html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GVEST | Ipari villamos kivitelezés</title><meta name="description" content="Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, önálló munkarészre vagy teljes épületre."><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#10191e"><meta property="og:title" content="GVEST · Ipari villamos kivitelezés"><meta property="og:description" content="Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, önálló munkarészre vagy teljes épületre."><meta property="og:image" content="https://images.unsplash.com/photo-1647427060118-4911c9821b82?w=2000&q=83&fit=max&auto=format"><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="./style.css?4"><script defer src="./site.js?4"></script></head>
+<!doctype html><html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GVEST | Ipari villamos kivitelezés</title><meta name="description" content="Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, az alapozástól a napelemes tetőig."><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#10191e"><meta property="og:title" content="GVEST · Ipari villamos kivitelezés"><meta property="og:description" content="Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, önálló munkarészre vagy teljes épületre."><meta property="og:image" content="https://images.unsplash.com/photo-1647427060118-4911c9821b82?w=2000&q=83&fit=max&auto=format"><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="./style.css?4"><script defer src="./site.js?4"></script><style>#csarnok{position:relative;background:radial-gradient(ellipse at 68% 50%,#1d3646,#0b171f 72%);height:345svh;color:#fff;scroll-margin-top:-18px}
+#csarnok.manual{height:auto}.manual .hpin{position:relative;min-height:auto}.manual .hint{display:none}
+.hpin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(15px,3.8vh,55px);padding-block:30px}
+.hpin .htop{display:flex;gap:14px;justify-content:space-between;align-items:center;color:#becfd7;font:600 12px/1.3 monospace;text-transform:uppercase;letter-spacing:.08em}
+.htop a{font:500 14px Arial;letter-spacing:0;text-transform:none;padding:12px 0}
+.hscene{display:grid;grid-template-columns:34% 66%;align-items:center}
+.hscene svg{width:100%;height:auto;max-height:62svh;display:block;overflow:visible}
+.hscene .ink{stroke-dasharray:1 1}
+.htext{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.htext h2{font-size:clamp(38px,3.9vw,77px);margin-bottom:20px;line-height:1.04}
+.htext p{color:#c6d6de;font-size:clamp(16px,1.22vw,21px);line-height:1.55;max-width:40ch}
+.hcount{color:#ff854a}.htext a{display:inline-block;margin-top:12px;font-weight:bold;color:#ffda65}
+.hnav{display:flex;align-items:center;gap:2vw}.hsteps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;flex:1}
+.hstep{border-top:3px solid #485b64;min-height:54px;padding:12px 4px;color:#aabdc6;font-size:clamp(13px,1.1vw,18px);font-weight:bold;transition:.3s}
+.hstep.past{border-color:#b4572b}.hstep[aria-pressed=true],.hstep:hover{color:white;border-color:var(--a)}
+.hstep:last-child[aria-pressed=true]{border-color:#ffda65}.hstep span{display:none}.hpin button:disabled{opacity:.35;cursor:default}
+.hpin .controls button{padding:0}
+#napelem{background:#102230;--a:#ffd13e}#napelem img{min-height:100%;max-height:unset}#napelem a:not(.btn){display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:5px}
+#napelem h2{font-size:clamp(34px,3.8vw,69px)}.hero .buildlink{font-weight:bold;font-size:15px;display:flex;align-items:center;gap:8px}.buildlink:before{content:'↓';color:var(--a);font-size:20px}
+@media(min-width:981px){#nav{gap:clamp(14px,1.8vw,32px)}}
+@media(max-width:850px){.hscene{grid-template-columns:100%;gap:10px}.hscene svg{grid-row:1;max-height:39svh}.htext{min-height:204px;justify-content:start}.htext h2{font-size:clamp(29px,6.4vw,40px);margin-bottom:10px}.htext p{font-size:16px;max-width:55ch;line-height:1.4}.hpin .kicker{margin-bottom:12px}.hnav{gap:14px}.hstep span{display:block}.hstep b{display:none}.hstep{text-align:center;padding:8px 0;min-height:44px}.hsteps{gap:4px}.hpin{padding-block:14px;gap:14px}.hpin .htop{font-size:10px}.htop a{font-size:12px}.hpin .controls{gap:6px}.hpin .controls button{width:40px;height:40px}.htext a{margin-top:7px}.hpin .hint{display:none}}
+@media(max-width:680px){#napelem img{min-height:0;height:260px}.hero .buildlink{font-size:13px}.hero .bar .legend{display:none}.hero .bar{flex-wrap:wrap;gap:4px}.hero .bar .controls{margin-left:auto}.hero .bar .buildlink{max-width:48%}}
+@media(max-height:710px) and (max-width:850px){.hscene svg{max-height:32svh}.hpin{gap:8px}.htext p{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.hcopy:not([hidden]){animation:appearH .35s ease-out}@keyframes appearH{from{opacity:.25;transform:translateY(7px)}}}</style></head>
 <body id="top" data-brand="GVEST" style="--a:#ff672b">
 <div class="switch wrap"><a href="./" aria-current="page">GVEST</a><a href="./solar/" >GV Solar</a><a href="./electric/" >GV Electric</a><span>GV Electric &amp; Solar Technology Kft.</span></div>
 <main><section class="hero wrap"><figure class="show" aria-hidden="false"><img src="https://images.unsplash.com/photo-1647427060118-4911c9821b82?w=2000&q=83&fit=max&auto=format" fetchpriority="high" alt="Ipari gyártósor"></figure><figure class="" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776090188275-72957bae4ed7?w=2000&q=83&fit=max&auto=format" fetchpriority="low" alt="Üzemcsarnok"></figure><figure class="" aria-hidden="true"><img src="https://images.unsplash.com/photo-1652715648725-c84d5035e9a2?w=2000&q=83&fit=max&auto=format" fetchpriority="low" alt="Villamos elosztó"></figure>
-<header class="row"><a class="brand" href="#top"><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M0 3H28L23 12H11V26H17L21 19H13V15H32L21 35H0ZM32 3H42L36 14L31 5ZM45 3H52L34 35H25Z"/></svg>GVEST</a><nav id="nav"><a href="#szakteruletek">Szakterületek</a><a href="#referenciak">Referenciák</a><a href="#folyamat">Együttműködés</a><a href="#kapcsolat">Kapcsolat</a></nav><a class="call" href="tel:+36304390364">+36 30 439 0364 <span>↗</span></a><button id="toggle" aria-expanded="false" aria-controls="nav">Menü ☰</button></header>
+<header class="row"><a class="brand" href="#top"><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M0 3H28L23 12H11V26H17L21 19H13V15H32L21 35H0ZM32 3H42L36 14L31 5ZM45 3H52L34 35H25Z"/></svg>GVEST</a><nav id="nav"><a href="#csarnok">Csarnoképítés</a><a href="#szakteruletek">Szakterületek</a><a href="#referenciak">Referenciák</a><a href="#napelem">Ipari napelem</a><a href="#kapcsolat">Kapcsolat</a></nav><a class="call" href="tel:+36304390364">+36 30 439 0364 <span>↗</span></a><button id="toggle" aria-expanded="false" aria-controls="nav">Menü ☰</button></header>
 <div class="intro"><div class="tag">Ipari villamos kivitelezés</div><h1>Villamos hálózatok<br>ipari léptékben<span class="dot">.</span></h1><p>Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, önálló munkarészre vagy teljes épületre.</p><div class="actions"><a href="#kapcsolat" class="btn">Ajánlatot kérek <b>↗</b></a><a class="textlink" href="#referenciak">Referenciák <b>↓</b></a></div></div>
-<div class="bar"><span class="legend"><span id="caption">Ipari gyártósor</span> · Illusztráció</span><div class="controls"><span id="counter" aria-live="polite">01 / 03</span><div class="meter"><i id="line"></i></div><button id="prev" aria-label="Előző kép">←</button><button id="next" aria-label="Következő kép">→</button></div></div></section>
-<section class="block split wrap reveal" id="szakteruletek"><div><div class="kicker">Szakterületek</div><h2>Melyik munkarészt bízná ránk?</h2></div><div><details class="service" open><summary><span class="num">01</span>Erősáramú kivitelezés</summary><p>Elosztók, kábeltálcák, betáplálások és gépészeti csatlakozások. A kivitelezés ütemét a munkaterületek átadásához és a többi szakág munkájához igazítjuk.</p><p class="tip">Első egyeztetéshez a villamos tervet, az egyvonalas rajzot és az árazatlan kiírást várjuk.</p><a href="#kapcsolat" data-topic="Erősáramú kivitelezés">Erről egyeztetnék ↗</a></details><details class="service" ><summary><span class="num">02</span>Gyengeáramú rendszerek</summary><p>Adathálózat, kamerák és riasztórendszerek kiépítése. Egyeztetjük a központok helyét, az egyes végpontokat és a hozzájuk tartozó külön kábelutakat.</p><p class="tip">Az alaprajzon jelölje meg a védendő területeket és a hálózati végpontokat.</p><a href="#kapcsolat" data-topic="Gyengeáramú rendszerek">Erről egyeztetnék ↗</a></details><details class="service" ><summary><span class="num">03</span>Épületvillamosság</summary><p>Irodák, szállodai szobák és közös terek világítása, kapcsolói és csatlakozói. Ismétlődő helyiségeknél mintaszobán is egyeztethetjük a szerelési részleteket.</p><p class="tip">A helyiségtípusok, a szerelvényezési terv és az átadási sorrend segíti az ajánlatadást.</p><a href="#kapcsolat" data-topic="Épületvillamosság">Erről egyeztetnék ↗</a></details></div></section>
+<div class="bar"><a class="buildlink" href="#csarnok">Így épül a csarnok</a><span class="legend"><span id="caption">Ipari gyártósor</span> · Illusztráció</span><div class="controls"><span id="counter" aria-live="polite">01 / 03</span><div class="meter"><i id="line"></i></div><button id="prev" aria-label="Előző kép">←</button><button id="next" aria-label="Következő kép">→</button></div></div></section>
+<section id="csarnok" aria-label="Egy csarnok villamos kivitelezése hat lépésben"><div class="hpin wrap">
+<div class="htop"><span>Csarnoképítés · látványterv</span><span class="hint">Görgessen az építéshez ↓</span><a href="#szakteruletek">Átugrás ↓</a></div>
+<div class="hscene"><div class="htext" aria-live="polite"><div class="kicker"><span class="hcount">01 / 06</span> &nbsp; GVEST</div>
+<div class="hcopy" ><h2>Földelés az alapban<span class="dot">.</span></h2><p>A betonozás előtt egyeztetünk a szerkezetépítőkkel. Elkészítjük a terv szerinti földelést és a csatlakozási pontokat, majd dokumentáljuk az eltakarásra kerülő részeket.</p></div><div class="hcopy" hidden><h2>Állnak az oszlopok<span class="dot">.</span></h2><p>Ahogy összeáll a csarnok váza, kijelöljük a nyomvonalakat. A gépészeti vezetékekkel és a darupályákkal együtt ellenőrizzük, hol férnek el a kábeltartók.</p></div><div class="hcopy" hidden><h2>Kábelutak a magasban<span class="dot">.</span></h2><p>Felszereljük a tartószerkezeteket, majd kiépítjük az energiaellátás és az adatátvitel elkülönített kábelútjait. A gépek helyét már ekkor figyelembe vesszük.</p></div><div class="hcopy" hidden><h2>Áram a gépekhez<span class="dot">.</span></h2><p>A gépek végleges helyéhez igazítjuk a leállásokat. Az elosztóktól a csatlakozási pontokig kiépítjük és megjelöljük az áramköröket.</p></div><div class="hcopy" hidden><h2>Fény a munkatérben<span class="dot">.</span></h2><p>A gépsorok, a közlekedők és a szerelőhelyek elrendezéséhez igazítjuk a lámpatesteket. Kialakítjuk a kapcsolási köröket és a biztonsági világítást.</p></div><div class="hcopy" hidden><h2>A tető is termel<span class="dot">.</span></h2><p>A napelem lehetőségével már az alapozáskor számolunk. A tetőszerkezet és a csatlakozás ellenőrzése után a műszakrendhez és a fogyasztáshoz igazítjuk a rendszert.</p><a href="#napelem">Ipari napelemek ↗</a></div></div>
+<svg viewBox="0 0 940 640" role="img" aria-label="A csarnok építési ütemei a földeléstől a napelemes tetőig"></svg></div>
+<div class="hnav"><div class="hsteps"><button class="hstep" aria-label="1. Földelés"><span>01</span><b>Földelés</b></button><button class="hstep" aria-label="2. Szerkezet"><span>02</span><b>Szerkezet</b></button><button class="hstep" aria-label="3. Kábelezés"><span>03</span><b>Kábelezés</b></button><button class="hstep" aria-label="4. Gépbekötés"><span>04</span><b>Gépbekötés</b></button><button class="hstep" aria-label="5. Világítás"><span>05</span><b>Világítás</b></button><button class="hstep" aria-label="6. Napelem"><span>06</span><b>Napelem</b></button></div><div class="controls"><button class="hprev" aria-label="Előző ütem">←</button><button class="hnext" aria-label="Következő ütem">→</button></div></div></div></section><section class="block split wrap reveal" id="szakteruletek"><div><div class="kicker">Szakterületek</div><h2>Melyik munkarészt bízná ránk?</h2></div><div><details class="service" open><summary><span class="num">01</span>Erősáramú kivitelezés</summary><p>Elosztók, kábeltálcák, betáplálások és gépészeti csatlakozások. A kivitelezés ütemét a munkaterületek átadásához és a többi szakág munkájához igazítjuk.</p><p class="tip">Első egyeztetéshez a villamos tervet, az egyvonalas rajzot és az árazatlan kiírást várjuk.</p><a href="#kapcsolat" data-topic="Erősáramú kivitelezés">Erről egyeztetnék ↗</a></details><details class="service" ><summary><span class="num">02</span>Gyengeáramú rendszerek</summary><p>Adathálózat, kamerák és riasztórendszerek kiépítése. Egyeztetjük a központok helyét, az egyes végpontokat és a hozzájuk tartozó külön kábelutakat.</p><p class="tip">Az alaprajzon jelölje meg a védendő területeket és a hálózati végpontokat.</p><a href="#kapcsolat" data-topic="Gyengeáramú rendszerek">Erről egyeztetnék ↗</a></details><details class="service" ><summary><span class="num">03</span>Épületvillamosság</summary><p>Irodák, szállodai szobák és közös terek világítása, kapcsolói és csatlakozói. Ismétlődő helyiségeknél mintaszobán is egyeztethetjük a szerelési részleteket.</p><p class="tip">A helyiségtípusok, a szerelvényezési terv és az átadási sorrend segíti az ajánlatadást.</p><a href="#kapcsolat" data-topic="Épületvillamosság">Erről egyeztetnék ↗</a></details></div></section>
 <section class="dark wrap block" id="referenciak"><div class="row head"><div><div class="kicker">Korábbi munkáink</div><h2>Projektjeink helyszínei</h2></div><button class="textlink" id="print">Cégbemutató nyomtatása <b>↗</b></button></div><div class="cases split reveal"><div aria-live="polite"><figure class="case" ><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Mercedes_benz_manufacturing_hungary_kft.jpg/960px-Mercedes_benz_manufacturing_hungary_kft.jpg" data-alt="https://upload.wikimedia.org/wikipedia/commons/d/d7/Mercedes_benz_manufacturing_hungary_kft.jpg" alt="Mercedes-Benz gyár, Kecskemét"><figcaption><div class="kicker">Kecskemét</div><h3>Mercedes-Benz gyár</h3><p>Erősáramú villanyszerelési kivitelezések · Gyengeáramú kivitelezések – kamera, riasztó, számítógépes hálózatok</p><small class="credit"><a href="https://commons.wikimedia.org/wiki/File:Mercedes_benz_manufacturing_hungary_kft.jpg">Horsee · Wikimedia Commons · CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Licenc</a> · képkivágás</small></figcaption></figure><figure class="case" hidden><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Egis_Gy%C3%B3gyszergy%C3%A1r1.jpg/960px-Egis_Gy%C3%B3gyszergy%C3%A1r1.jpg" data-alt="https://upload.wikimedia.org/wikipedia/commons/e/e8/Egis_Gy%C3%B3gyszergy%C3%A1r1.jpg" alt="Egis Gyógyszergyár, Budapest"><figcaption><div class="kicker">Budapest</div><h3>Egis gyógyszergyár</h3><p>Erősáramú villanyszerelési kivitelezések</p><small class="credit"><a href="https://commons.wikimedia.org/wiki/File:Egis_Gyógyszergyár1.jpg">12akd · Wikimedia Commons · CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Licenc</a> · képkivágás</small></figcaption></figure><figure class="case" hidden><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Duna_Ar%C3%A9na_%28Budapest%2C_HUN%29.jpg/960px-Duna_Ar%C3%A9na_%28Budapest%2C_HUN%29.jpg" data-alt="https://upload.wikimedia.org/wikipedia/commons/b/b8/Duna_Ar%C3%A9na_%28Budapest%2C_HUN%29.jpg" alt="Duna Aréna a Dagály Uszodakomplexumban"><figcaption><div class="kicker">Budapest</div><h3>Duna Aréna</h3><p>Erősáramú villanyszerelési kivitelezések</p><small class="credit"><a href="https://commons.wikimedia.org/wiki/File:Duna_Aréna_(Budapest,_HUN).jpg">Christo · Wikimedia Commons · CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Licenc</a> · képkivágás</small></figcaption></figure><figure class="case" hidden><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/004l_Ferihegy_1_termin%C3%A1l.jpg/960px-004l_Ferihegy_1_termin%C3%A1l.jpg" data-alt="https://upload.wikimedia.org/wikipedia/commons/d/dd/004l_Ferihegy_1_termin%C3%A1l.jpg" alt="Ferihegy 1. terminál · központi előcsarnok"><figcaption><div class="kicker">Budapest</div><h3>Ferihegy 1. terminál</h3><p>Erősáramú villanyszerelési kivitelezések</p><small class="credit"><a href="https://commons.wikimedia.org/wiki/File:004l_Ferihegy_1_terminál.jpg">Rimanóczyjeno · Wikimedia Commons · CC BY-SA 2.5</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/">Licenc</a> · képkivágás</small></figcaption></figure><figure class="case" hidden><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Groupama_Arena_Budapest.jpg/960px-Groupama_Arena_Budapest.jpg" data-alt="https://upload.wikimedia.org/wikipedia/commons/1/1d/Groupama_Arena_Budapest.jpg" alt="Groupama Aréna, Budapest"><figcaption><div class="kicker">Budapest</div><h3>Groupama Aréna</h3><p>Erősáramú villanyszerelési kivitelezések · Gyengeáramú kivitelezések – kamera, riasztó, számítógépes hálózatok</p><small class="credit"><a href="https://commons.wikimedia.org/wiki/File:Groupama_Arena_Budapest.jpg">Michał Bulsa · Wikimedia Commons · CC BY-SA 4.0</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Licenc</a> · képkivágás</small></figcaption></figure><figure class="case" hidden><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Blue_RG_storage_building%2C_Gy%C3%B6mr%C5%91i_%C3%BAt%2C_2018_K%C5%91b%C3%A1nya.jpg/960px-Blue_RG_storage_building%2C_Gy%C3%B6mr%C5%91i_%C3%BAt%2C_2018_K%C5%91b%C3%A1nya.jpg" data-alt="https://upload.wikimedia.org/wikipedia/commons/7/7a/Blue_RG_storage_building%2C_Gy%C3%B6mr%C5%91i_%C3%BAt%2C_2018_K%C5%91b%C3%A1nya.jpg" alt="A Richter Gedeon Gyömrői úti raktárépülete, Budapest"><figcaption><div class="kicker">Budapest</div><h3>Richter gyógyszergyár</h3><p>Erősáramú villanyszerelési kivitelezések</p><small class="credit"><a href="https://commons.wikimedia.org/wiki/File:Blue_RG_storage_building,_Gyömrői_út,_2018_Kőbánya.jpg">Globetrotter19 · Wikimedia Commons · CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">Licenc</a> · képkivágás</small></figcaption></figure></div><div><button class="refbtn" aria-pressed="true">Mercedes-Benz gyár<small>Kecskemét</small></button><button class="refbtn" aria-pressed="false">Egis gyógyszergyár<small>Budapest</small></button><button class="refbtn" aria-pressed="false">Duna Aréna<small>Budapest</small></button><button class="refbtn" aria-pressed="false">Ferihegy 1. terminál<small>Budapest</small></button><button class="refbtn" aria-pressed="false">Groupama Aréna<small>Budapest</small></button><button class="refbtn" aria-pressed="false">Richter gyógyszergyár<small>Budapest</small></button></div></div><p class="fine">A felsorolt munkák a családi vállalkozás korábbi referenciaanyagából származnak. A fotók a helyszíneket mutatják. A létesítmények neve nem jelent közvetlen megrendelői kapcsolatot.</p>
 <details class="more"><summary>További helyszínek</summary><ul><li>Bosch csarnok · Hatvan — Erősáramú villanyszerelési kivitelezések</li><li>Infineon · Cegléd — Erősáramú villanyszerelési kivitelezések</li><li>Modine Hungária · Mezőkövesd — Erősáramú villanyszerelési kivitelezések</li><li>ZF Lenksysteme Hungária kormányműgyár · Maklár — Erősáramú villanyszerelési kivitelezések</li><li>Hotel Aquarell ★★★★ · Cegléd — Erősáramú villanyszerelési kivitelezések</li><li>Corvin köz Irodaház · Budapest — Erősáramú villanyszerelési kivitelezések</li></ul></details></section>
-<section class="wrap block reveal" id="folyamat"><div class="kicker">Együttműködés</div><h2>A kiírástól a munkakezdésig</h2><div class="steps"><div><span class="num">01 / 03</span><h3>Küldje el a kiírást</h3><p>A helyszín, a vállalási határ és az ajánlati határidő alapján áttekintjük a feladatot.</p></div><div><span class="num">02 / 03</span><h3>Egyeztetjük a részleteket</h3><p>Átbeszéljük az anyagellátást, az építési ütemeket és az üzem közben végezhető munkákat.</p></div><div><span class="num">03 / 03</span><h3>Rögzítjük a vállalást</h3><p>Az ajánlatban megadjuk a munkatartalmat és az egyeztetett feltételeket. Megrendelés után ütemezzük a kivitelezést.</p></div></div></section>
+<section class="promo dark" id="napelem"><img src="https://images.unsplash.com/photo-1786913507879-064df058684b?w=2000&q=83&fit=max&auto=format" loading="lazy" alt="Napelemes csarnoktetők felülnézetből – illusztráció"><div><div class="kicker">GV Solar · Ipari napelem</div><h2>Mennyi áramot használ el a gyár napközben?</h2><p>Egy hétvégén is működő üzem és egy egyműszakos raktár másképp használja fel a napenergiát. A tető adottságai mellett a tényleges fogyasztást vizsgáljuk. Ebből indulunk ki a napelemek és az esetleges energiatároló méretezésénél.</p><a class="btn" href="#kapcsolat" data-topic="Ipari napelem és energiatárolás">Telephelyi felmérést kérek <b>↗</b></a><br><a href="./solar/">További megoldások a GV Solarnál ↗</a><small class="credit">Illusztráció · <a href="https://unsplash.com/photos/warehouse-roofs-with-solar-panels-bBL-LcZBEJk">Bernd Dittrich / Unsplash</a></small></div></section><section class="wrap block reveal" id="folyamat"><div class="kicker">Együttműködés</div><h2>A kiírástól a munkakezdésig</h2><div class="steps"><div><span class="num">01 / 03</span><h3>Küldje el a kiírást</h3><p>A helyszín, a vállalási határ és az ajánlati határidő alapján áttekintjük a feladatot.</p></div><div><span class="num">02 / 03</span><h3>Egyeztetjük a részleteket</h3><p>Átbeszéljük az anyagellátást, az építési ütemeket és az üzem közben végezhető munkákat.</p></div><div><span class="num">03 / 03</span><h3>Rögzítjük a vállalást</h3><p>Az ajánlatban megadjuk a munkatartalmat és az egyeztetett feltételeket. Megrendelés után ütemezzük a kivitelezést.</p></div></div></section>
 <section id="kapcsolat" class="contact dark wrap block split"><div><div class="kicker">Ajánlatkérés cégeknek</div><h2>Van már kiírása?</h2><p>A villamos terveket, az árazatlan költségvetést és az ajánlati határidőt e-mailben várjuk. Ha még nincs kész a dokumentáció, kezdjük egy rövid egyeztetéssel.</p><a class="textlink" href="mailto:info@gvest.hu?subject=GVEST%20%E2%80%93%20Aj%C3%A1nlatk%C3%A9r%C3%A9s">info@gvest.hu ↗</a><a class="textlink" href="tel:+36304390364">+36 30 439 0364 ↗</a></div>
-<form id="request"><fieldset><label class="wide">Munkarész<select id="topic" name="topic"><option>Erősáramú kivitelezés</option><option>Gyengeáramú rendszerek</option><option>Épületvillamosság</option><option>Több munkarész / egyéb</option></select></label>
+<form id="request"><fieldset><label class="wide">Munkarész<select id="topic" name="topic"><option>Erősáramú kivitelezés</option><option>Gyengeáramú rendszerek</option><option>Épületvillamosság</option><option>Ipari napelem és energiatárolás</option><option>Több munkarész / egyéb</option></select></label>
 <label>Cégnév (opcionális)<input autocomplete="organization" name="company" maxlength="110"></label><label>Kapcsolattartó<input autocomplete="name" name="client" required maxlength="90"></label>
 <label>E-mail-cím<input name="email" type="email" required autocomplete="email" maxlength="150"></label><label>Telefon (opcionális)<input type="tel" name="tel" autocomplete="tel" maxlength="32"></label><label class="wide">Település<input name="place" autocomplete="address-level2" required maxlength="84"></label>
 <label class="wide">Feladat és határidő<textarea name="message" rows="4" required maxlength="1200" placeholder="Pl. 3200 m²-es üzemcsarnok, erősáramú szerelés, ajánlatkérési határidő…"></textarea></label><input class="trap" aria-hidden="true" tabindex="-1" name="website" autocomplete="off"></fieldset>
 <p class="fine">Az adatokat a GV Electric &amp; Solar Technology Kft. az ajánlatkérés megválaszolásához kezeli. <a href="https://gvest.hu/adatkezelesi-tajekoztato" target="_blank" rel="noopener">Adatkezelési tájékoztató ↗</a></p>
 <button type="submit" class="btn" id="submit">Ajánlatkérés beküldése <b>↗</b></button><p role="status" id="status" tabindex="-1"></p></form></section></main>
 <footer class="wrap"><div class="row"><a class="brand" href="#top"><svg viewBox="0 0 52 38" aria-hidden="true"><path d="M0 3H28L23 12H11V26H17L21 19H13V15H32L21 35H0ZM32 3H42L36 14L31 5ZM45 3H52L34 35H25Z"/></svg>GVEST</a><div>GV Electric &amp; Solar Technology Kft.<br>5143 Jánoshida, Malom utca 2/A</div><a href="#top">Vissza az elejére ↑</a></div><div class="legal"><a href="./">Ipari villamos kivitelezés ↗</a><a href="./solar/">Napelem és energiatárolás ↗</a><a href="./electric/">Épületvillamosság ↗</a><a href="https://gvest.hu/palyazat">Pályázat ↗</a><a href="https://gvest.hu/adatkezelesi-tajekoztato">Adatkezelés ↗</a><details><summary>Képek és források </summary><a href="https://unsplash.com/photos/a-factory-filled-with-lots-of-orange-machines-8gr6bObQLOI">Simon Kadula · Unsplash ↗</a><a href="https://unsplash.com/photos/industrial-factory-interior-with-large-machinery-and-overhead-lighting-cdBOHC22CU4">LISK OBE · Unsplash ↗</a><a href="https://unsplash.com/photos/a-close-up-of-a-control-panel-with-wires-4Qj1QaYAQQQ">Bruno Guerrero · Unsplash ↗</a><a href="https://aktivdigital.hu/">Az eredeti gvest.hu készítője · AKTIV DIGITAL</a></details></div></footer>
-<section class="paper"><strong>GVEST</strong><h1>Ipari villamos kivitelezés</h1><p>Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, önálló munkarészre vagy teljes épületre.</p><h2>Vállalt munkarészek</h2><p><b>Erősáramú kivitelezés</b> · Elosztók, kábeltálcák, betáplálások és gépészeti csatlakozások. A kivitelezés ütemét a munkaterületek átadásához és a többi szakág munkájához igazítjuk.</p><p><b>Gyengeáramú rendszerek</b> · Adathálózat, kamerák és riasztórendszerek kiépítése. Egyeztetjük a központok helyét, az egyes végpontokat és a hozzájuk tartozó külön kábelutakat.</p><p><b>Épületvillamosság</b> · Irodák, szállodai szobák és közös terek világítása, kapcsolói és csatlakozói. Ismétlődő helyiségeknél mintaszobán is egyeztethetjük a szerelési részleteket.</p><h2>A családi vállalkozás korábbi munkáiból</h2><div><b>Mercedes-Benz gyár · Kecskemét</b> Erősáram / Gyengeáram</div><div><b>Egis gyógyszergyár · Budapest</b> Erősáram</div><div><b>Duna Aréna · Budapest</b> Erősáram</div><div><b>Ferihegy 1. terminál · Budapest</b> Erősáram</div><div><b>Groupama Aréna · Budapest</b> Erősáram / Gyengeáram</div><div><b>Richter gyógyszergyár · Budapest</b> Erősáram</div><p>A helyszínek megnevezése nem jelent közvetlen megrendelői kapcsolatot.</p><h2>Ajánlatkérés</h2><p>A villamos terveket, az árazatlan költségvetést és az ajánlati határidőt e-mailben várjuk. Ha még nincs kész a dokumentáció, kezdjük egy rövid egyeztetéssel.</p><p><b>info@gvest.hu · +36 30 439 0364</b></p><p>GV Electric &amp; Solar Technology Kft. · 5143 Jánoshida, Malom utca 2/A</p></section></body></html>
+<section class="paper"><strong>GVEST</strong><h1>Ipari villamos kivitelezés</h1><p>Gyártócsarnokok, szállodák és középületek erős- és gyengeáramú kivitelezését vállaljuk, önálló munkarészre vagy teljes épületre.</p><h2>Vállalt munkarészek</h2><p><b>Erősáramú kivitelezés</b> · Elosztók, kábeltálcák, betáplálások és gépészeti csatlakozások. A kivitelezés ütemét a munkaterületek átadásához és a többi szakág munkájához igazítjuk.</p><p><b>Gyengeáramú rendszerek</b> · Adathálózat, kamerák és riasztórendszerek kiépítése. Egyeztetjük a központok helyét, az egyes végpontokat és a hozzájuk tartozó külön kábelutakat.</p><p><b>Épületvillamosság</b> · Irodák, szállodai szobák és közös terek világítása, kapcsolói és csatlakozói. Ismétlődő helyiségeknél mintaszobán is egyeztethetjük a szerelési részleteket.</p><p><b>Ipari napelem</b> · Telephelyi napelemes rendszerek, csatlakozás és energiatárolás.</p><h2>A családi vállalkozás korábbi munkáiból</h2><div><b>Mercedes-Benz gyár · Kecskemét</b> Erősáram / Gyengeáram</div><div><b>Egis gyógyszergyár · Budapest</b> Erősáram</div><div><b>Duna Aréna · Budapest</b> Erősáram</div><div><b>Ferihegy 1. terminál · Budapest</b> Erősáram</div><div><b>Groupama Aréna · Budapest</b> Erősáram / Gyengeáram</div><div><b>Richter gyógyszergyár · Budapest</b> Erősáram</div><p>A helyszínek megnevezése nem jelent közvetlen megrendelői kapcsolatot.</p><h2>Ajánlatkérés</h2><p>A villamos terveket, az árazatlan költségvetést és az ajánlati határidőt e-mailben várjuk. Ha még nincs kész a dokumentáció, kezdjük egy rövid egyeztetéssel.</p><p><b>info@gvest.hu · +36 30 439 0364</b></p><p>GV Electric &amp; Solar Technology Kft. · 5143 Jánoshida, Malom utca 2/A</p></section><script>(()=>{
+const section=document.querySelector('#csarnok'),board=section.querySelector('svg');
+const xy=([x,y,z=0])=>[(375+.96*(x-y)).toFixed(1),(235+.4*(x+y)-z).toFixed(1)].join(',');
+let out='';
+const add=s=>out+=s,pts=a=>a.map(xy).join(' '),
+ poly=(a,c,s='none',w=1)=>add('<polygon points="'+pts(a)+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'),
+ line=(a,c,w=1,cl='')=>add('<polyline points="'+pts(a)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" class="'+cl+'" pathLength="1"/>'),
+ dot=(p,r,c)=>{let [x,y]=xy(p).split(',');add('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>')},
+ layer=(start,kind,fn)=>{add('<g data-t="'+start+'" class="'+kind+'">');fn();add('</g>')},
+ slab=(x,y,z,w,d,c,s)=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c,s),
+ steel=['#c8d8dc','#728c9d','#405c70'],concrete=['#94a9b5','#526874','#384f5c'],metal=['#eff4f5','#a0b7c5','#637f93'],orange=['#ffc084','#fa722b','#bc421c'],blue=['#6c8c9f','#335469','#183141'],
+ box=(x,y,z,w,d,h,[a,b,c]=steel)=>{
+ const X=x+w,Y=y+d,Z=z+h;
+ poly([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],b);
+ poly([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],c);
+ slab(x,y,Z,w,d,a)
+};
+const hot='#ff793c',sun='#ffda65',ice='#6ae7fc',cols=[8,112,216,320,424,528];
+add('<defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#285485"/><stop offset=".6" stop-color="#102c51"/><stop offset="1" stop-color="#376194"/></linearGradient><radialGradient id="lit"><stop stop-color="#fcf5bb" stop-opacity=".85"/><stop offset="1" stop-color="#71dffc" stop-opacity="0"/></radialGradient></defs>');
+for(let i=-720;i<1260;i+=45){line([[i,-900],[i,1300]],'#ffffff0c');line([[-900,i],[1300,i]],'#ffffff0c')}
+slab(-24,-22,-25,590,390,'#08151e99','#5d839455');
+box(-10,-10,-20,560,360,11,blue);
+for(let y of [0,320])box(0,y,-9,540,20,10,concrete);
+for(let x of [0,520])box(x,20,-9,20,300,10,concrete);
+for(let x of cols)for(let y of [10,330])box(x-12,y-12,0,24,24,9,steel);
+layer(-.65,'trace',()=>{
+ line([[10,10,12],[530,10,12],[530,330,12],[10,330,12],[10,10,12]],hot,5,'ink');
+ for(let x of cols)line([[x,10,12],[x,330,12]],'#ffac65',2.4,'ink');
+ for(let y of [114,222])line([[10,y,12],[530,y,12]],hot,3,'ink');
+});
+layer(-.28,'fade',()=>{for(let x of cols)for(let y of [10,330]){dot([x,y,12],5,sun);line([[x,y,12],[x,y,37]],hot,3);dot([x,y,37],3,'white')}});
+layer(.32,'lift',()=>{
+box(0,0,9,540,340,6,concrete);
+for(let i=0;i<540;i+=54)line([[i,0,15],[i,340,15]],'#617f91',.8);
+for(let i=0;i<340;i+=56)line([[0,i,15],[540,i,15]],'#647e8e',.8);
+for(let y of [10,330])line([[8,y,15],[530,y,15]],hot,2)
+});
+layer(.55,'lift',()=>{
+box(1,1,15,534,5,144,blue);box(0,0,15,5,340,144,blue);
+for(let x=10;x<535;x+=12)line([[x,6,15],[x,6,159]],'#496779',1.3);
+for(let y=10;y<338;y+=12)line([[5,y,15],[5,y,159]],'#496779',1.3);
+for(let x=20;x<515;x+=52)box(x,6,99,44,2,31,['#8bcadd','#80b9cd','#436880']);
+for(let y=15;y<302;y+=53)box(6,y,99,2,44,31,['#8bcadd','#80b9cd','#436880']);
+});
+function portal(x,side){
+ const y=side?326:6;box(x-4,y,15,10,9,152,steel);
+ box(x-6,y-2,15,14,13,6,metal);
+ line([[x+2,y+9,21],[x+2,y+9,166]],'#d5e0e6',1.3);
+}
+cols.forEach((x,i)=>layer(.52+i*.067,'lift',()=>portal(x,false)));
+layer(2.45,'lift',()=>{
+ for(let x=28;x<155;x+=32){
+ box(x,23,15,31,34,72,metal);box(x+3,57,51,24,1,29,blue);box(x+6,58,68,17,1,8,steel);
+ for(let i=0;i<3;i++)dot([x+8+i*6,59,61],1.7,i?ice:hot);
+ for(let i=0;i<3;i++)line([[x+6,58,26+4*i],[x+24,58,26+4*i]],'#415a67',1.6)}
+ for(let y of [100,221]){
+ slab(65,y-11,16,420,81,'#688597',sun);
+ for(let x of [82,222,362]){
+ box(x,y,16,102,53,12,blue);box(x+4,y+2,28,95,49,46,metal);
+ box(x+11,y+51,35,60,1,32,blue);box(x+38,y+52,35,3,1,32,steel);
+ box(x+76,y+51,46,17,3,16,blue);dot([x+85,y+54,56],2,ice);
+ box(x+5,y+4,74,93,46,5,orange);
+ box(x+71,y+11,79,6,6,10,blue);box(x+71,y+11,89,6,6,5,orange)
+ }
+ }
+});
+layer(1.45,'lift',()=>{
+ for(let y of [45,175,303]){
+ for(let x of cols)line([[x,y,139],[x,y,163+Math.min(y,340-y)*.23]],'#a3bdc9',1.8);
+ box(10,y,130,518,12,7,blue);
+ for(let x=13;x<526;x+=12)line([[x,y,137],[x,y+12,137]],'#8eaab7',2);
+ for(let d of [0,12])line([[10,y+d,140],[528,y+d,140]],'#dde7ea',2)
+ }
+ box(44,40,130,15,276,6,steel)
+});
+layer(1.72,'trace',()=>{
+ for(let y of [48,178,306])for(let [n,color] of [[0,hot],[5,ice]])line([[48+n,41,88],[48+n,41,141],[48+n,y+n,141],[524,y+n,141]],color,3,'ink')
+});
+layer(2.82,'trace',()=>{for(let x of [120,260,400])for(let y of [100,221])line([[x,y===100?48:178,140],[x,y+17,140],[x,y+17,80]],hot,3.8,'ink')});
+layer(3.41,'fade',()=>{for(let y of [124,240])for(let x of [68,170,274,378,482]){
+ let [cx,cy]=xy([x,y,16]).split(',');add('<ellipse cx="'+cx+'" cy="'+cy+'" rx="85" ry="38" fill="url(#lit)" opacity=".55"/>');
+ line([[x,y,151],[x,y,124]],'#7792a2',2);
+ box(x-27,y,118,54,7,6,blue);
+ line([[x-25,y+7,117],[x+25,y+7,117]],'#ffdd94',7);
+ line([[x-25,y+7,117],[x+25,y+7,117]],'white',4)
+}});
+cols.forEach((x,i)=>layer(.59+i*.06,'lift',()=>{
+ portal(x,true);
+ const raf=z=>[[x,7,165+z],[x,170,204+z],[x,334,165+z]];
+ line(raf(-2),'#4a6779',11);line(raf(3),'#d9e7ea',6);
+ line([[x,8,132],[x,50,175]],'#a1bbc8',6);line([[x,330,132],[x,289,175]],'#a1bbc8',6);
+}));
+layer(.9,'lift',()=>{for(let y of [8,170,330])box(2,y,y===170?201:162,537,6,7,steel)});
+layer(3.78,'lift',()=>{
+ for(let x of [10,426]){box(x,332,15,102,5,146,steel);
+ for(let j=0;j<12;j++)line([[x+j*9,337,16],[x+j*9,337,160]],'#7894a4');
+ box(x+10,337,27,83,2,86,blue);
+ for(let j=0;j<8;j++)line([[x+12,339,33+j*10],[x+91,339,33+j*10]],'#62869d',3);
+ box(x+8,337,116,87,3,6,orange)}
+ box(535,4,15,4,330,147,steel);
+ poly([[539,4,161],[539,170,205],[539,334,161]],'#637f93');
+ for(let y=10;y<334;y+=8)line([[539,y,16],[539,y,161]],'#557387');
+ for(let y=21;y<316;y+=52)box(539,y,96,2,42,37,blue);
+ box(539,5,146,3,330,8,orange);box(0,336,148,540,6,11,orange)
+});
+const z=y=>211-Math.abs(170-y)*.24;
+function roof(x,y,w,d,h){return [[x,y,z(y)+h],[x+w,y,z(y)+h],[x+w,y+d,z(y+d)+h],[x,y+d,z(y+d)+h]]}
+for(let i=0;i<6;i++)layer(4.16+i*.045,'lift',()=>{
+ for(let y of [0,170]){poly(roof(i*90,y,90,170,0),y?'#95aeb9':'#dce7ea','#65808e');for(let j=0;j<90;j+=10)line([[i*90+j,y,z(y)],[i*90+j,y+170,z(y+170)]],'#ffffff69',2)}
+});
+for(let i=0;i<12;i++)layer(4.51+i*.041,'lift',()=>{
+ for(let row=0;row<4;row++){let x=17+i*42,y=184+row*36;
+ poly(roof(x,y,40,34,3),'#102536');poly(roof(x,y,40,34,7),'url(#glass)','#c7e4f9',1.2);
+ for(let a=1;a<6;a++)line([[x+a*6.67,y,z(y)+7],[x+a*6.67,y+34,z(y+34)+7]],'#a4d5fb75',.7);
+ for(let a=1;a<4;a++)line([[x,y+a*8.5,z(y+a*8.5)+7],[x+40,y+a*8.5,z(y+a*8.5)+7]],'#a4d5fb75',.7)
+ }
+});
+board.innerHTML=out;
+
+const layers=Array.from(board.querySelectorAll('g[data-t]')),tabs=Array.from(section.querySelectorAll('.hstep')),copy=Array.from(section.querySelectorAll('.hcopy')),pin=section.querySelector('.hpin'),prev=section.querySelector('.hprev'),next=section.querySelector('.hnext'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let current=-1,ticking=false;
+const clamp=x=>Math.min(1,Math.max(0,x));
+function render(value){
+ let n=Math.min(5,Math.round(value));
+ const t=(motion.matches?n:value)*1.074;
+ for(const el of layers){
+ const f=clamp((t-Number(el.dataset.t))/.34),p=1-(1-f)**3;
+ el.style.opacity=String(el.classList.contains('trace')?Math.min(f*8,1):p);
+ if(el.classList.contains('lift'))el.setAttribute('transform','translate(0 '+(-55*(1-p))+')');
+ if(el.classList.contains('trace'))el.style.strokeDashoffset=String(1-p)
+ }
+ if(n!==current){current=n;tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));b.classList.toggle('past',i<n)});copy.forEach((p,i)=>p.hidden=i!==n);prev.disabled=n===0;next.disabled=n===5;section.querySelector('.hcount').textContent='0'+(n+1)+' / 06'}
+}
+function dimensions(){
+ const small=motion.matches||pin.offsetHeight>innerHeight+1;
+ section.classList.toggle('manual',small);
+ if(small)render(Math.max(0,current));else redraw()
+}
+function redraw(){ticking=false;if(section.classList.contains('manual'))return;
+ const y=-section.getBoundingClientRect().top,range=section.offsetHeight-pin.offsetHeight;
+ render(5*clamp(y/Math.max(1,range)))}
+function jump(n){
+ if(n<0||n>5)return;
+ if(section.classList.contains('manual'))render(n);
+ else window.scrollTo({top:section.getBoundingClientRect().top+scrollY+(section.offsetHeight-pin.offsetHeight)*n/5,behavior:'instant'})
+}
+prev.onclick=()=>jump(current-1);next.onclick=()=>jump(current+1);
+tabs.forEach((b,i)=>b.onclick=()=>jump(i));
+window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(redraw)}},{passive:true});
+window.addEventListener('resize',dimensions);motion.addEventListener('change',dimensions);
+dimensions();window.addEventListener('load',dimensions);
+})();</script></body></html>
