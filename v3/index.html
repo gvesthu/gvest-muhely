@@ -92,7 +92,7 @@ body{font-family:Arial,Helvetica,sans-serif}h1,h2,h3{text-wrap:balance}.intro h1
 <rect x="17" y="179" width="108" height="90" rx="3"/><path d="M47 179V269M22 186H41V219H22ZM22 228H41V262H22ZM173 231H197V283H173Z"/>
 <rect x="264" y="176" width="75" height="107" rx="20"/><path d="M271 203Q301 189 332 203L327 218H276ZM278 250H326L332 263H272ZM368 188H387V222H368Z"/>
 </svg></div></div><div class="roomBlock"><h4 id="roomName" aria-live="polite"></h4><p id="tip"></p><div id="wishList"></div></div></div>
-<div class="planEnd"><small id="summary" aria-live="polite"></small><button id="sendPlan" class="cta" disabled>Ajánlatot kérek ezekre ↗</button></div></dialog><dialog id="quote"><button class="x" aria-label="Bezárás">×</button><div class="ey">GVEST</div><h3>Ajánlatkérés</h3><button type="button" class="ownLink">Saját alaprajzzal kérek ajánlatot ↗</button><p id="related"></p><button class="planBack" id="editPlan" hidden>Kiválasztott tételek módosítása</button><form><label>Miben segíthetünk?<select id="topic"></select></label><div id="tasks" role="group" aria-label="Munkarészek, több is választható"></div><label>Település<input id="city" autocomplete="address-level2" required maxlength="80"></label><label>Feladat és tervezett határidő<textarea rows="3" maxlength="700" id="note" required></textarea></label><label>Telefonszám visszahíváshoz (opcionális)<input id="tel" type="tel" autocomplete="tel" maxlength="30"></label><p class="fine">A leveleződben ellenőrizheted és küldheted el az üzenetet az <a href="mailto:info@gvest.hu">info@gvest.hu</a> címre. A tervrajzot vagy fotót ott tudod csatolni.</p><div class="row"><button class="cta">Levelező megnyitása <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="minor" id="clip">Szöveg másolása</button></div></form></dialog>
+<div class="planEnd"><small id="summary" aria-live="polite"></small><button id="sendPlan" class="cta" disabled>Ajánlatot kérek ezekre ↗</button></div></dialog><dialog id="quote"><button class="x" aria-label="Bezárás">×</button><div class="ey">GVEST</div><h3>Ajánlatkérés</h3><button type="button" class="ownLink">Saját alaprajzzal kérek ajánlatot ↗</button><p id="related"></p><button class="planBack" id="editPlan" hidden>Kiválasztott tételek módosítása</button><form><label>Miben segíthetünk?<select id="topic"></select></label><div id="tasks" role="group" aria-label="Munkarészek, több is választható"></div><label>Név<input id="qName" autocomplete="name" required maxlength="90"></label><label>E-mail-cím<input id="qEmail" type="email" autocomplete="email" required maxlength="150"></label><label>Település<input id="city" autocomplete="address-level2" required maxlength="80"></label><label>Feladat és tervezett határidő<textarea rows="3" maxlength="700" id="note" required></textarea></label><label>Telefonszám visszahíváshoz (opcionális)<input id="tel" type="tel" autocomplete="tel" maxlength="30"></label><p class="fine">A beküldött adatokat a GV Electric csapata az ajánlatkérésed megválaszolásához használja. Ha fotót is csatolnál, írj az <a href="mailto:info@gvest.hu">info@gvest.hu</a> címre.</p><p id="qStatus" role="status" tabindex="-1" style="line-height:1.55;overflow-wrap:anywhere"></p><div class="row"><button id="qSubmit" class="cta">Ajánlatkérés beküldése <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="minor" id="clip">Szöveg másolása</button></div></form></dialog>
 <dialog id="own" aria-labelledby="ownHeading">
 <button class="x" aria-label="Bezárás">×</button><div class="ey">GVEST · Saját terv</div><h3 id="ownHeading">Jelöld be az alaprajzon.</h3>
 <div id="dropbox"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 31v10h38V31M24 33V6m-12 12L24 6l12 12"/></svg><h4>Húzd ide az alaprajzot</h4><p>PDF, JPG vagy PNG · legfeljebb 20 MB</p><button class="cta" id="browse">Fájl kiválasztása ↗</button><button class="under" id="demo">Kipróbálom egy példa PDF-fel</button></div>
@@ -147,8 +147,8 @@ const options=[
 const hints=['Van már alaprajzod? Az ajánlatkérő e-mailhez csatolhatod.','Meglévő napelemnél írd meg az inverter típusát is.','Elég, ha elsőként a védendő területeket sorolod fel.','A kiírást és a terveket az info@gvest.hu címen fogadjuk.'];let current=0;function choose(i){current=i;all('.option').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});let o=options[i];$('.details').innerHTML='<p>'+o[2]+'</p><ul>'+o.slice(3).map(t=>'<li>'+t+'</li>').join('')+'</ul><p class="hint">'+hints[i]+'</p><button class="cta" data-quote>Ajánlatot kérek '+arr+'</button>'+(i===0?'<button class="startPlan">Saját vagy mintalaprajz megnyitása ↗</button>':'')}
 options.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.innerHTML='<small>0'+(i+1)+'</small>'+o[0]+arr;b.onclick=()=>choose(i);$('#options').append(b);$('#topic').add(new Option(o[1],o[1]))});['Mérőhely és teljesítménybővítés','Elektromosautó-töltő'].forEach(name=>$('#topic').add(new Option(name,name)));choose(0);
 document.addEventListener('click',e=>{if(e.target.closest('[data-quote]')){ask(current,'')}if(e.target.matches('.x,dialog'))e.target.closest('dialog').close()});
-let body=()=>[$('#topic').value,all('#tasks button[aria-pressed=true]').map(b=>b.textContent).join(', '),$('#related').textContent,$('#city').value?'Helyszín – '+$('#city').value:'',$('#note').value,$('#tel').value?'Visszahívás – '+$('#tel').value:''].filter(Boolean).join('\n\n');
-$('form').onsubmit=e=>{e.preventDefault();location.href='mailto:info@gvest.hu?subject='+encodeURIComponent('Ajánlatkérés – '+$('#topic').value)+'&body='+encodeURIComponent(body())};
+let body=()=>[$('#qName').value,$('#qEmail').value,$('#topic').value,all('#tasks button[aria-pressed=true]').map(b=>b.textContent).join(', '),$('#related').textContent,$('#city').value?'Helyszín – '+$('#city').value:'',$('#note').value,$('#tel').value?'Visszahívás – '+$('#tel').value:''].filter(Boolean).join('\n\n');
+
 $('#clip').onclick=async()=>{try{await navigator.clipboard.writeText(body());$('#clip').textContent='Kimásolva';setTimeout(()=>$('#clip').textContent='Szöveg másolása',2200)}catch{prompt('Másold ki az üzenetet',body())}};
 function project(j){$('article').innerHTML='<div class="ey">'+j.city+' · '+j.area+'</div><h3>'+j.name+'</h3>'+(j.image?'<img src="'+j.image+'" alt="'+j.caption+'"><p class="fine">Helyszínfotó · <a target="_blank" rel="noopener" href="'+j.source+'">'+j.credit+'</a> · <a href="'+j.license+'" target="_blank" rel="noopener">Licenc</a></p>':'')+'<p>'+j.about.replaceAll('\n','<br>')+'</p><p class="fine">'+(j.archive?'GazsiVill archívum':j.customer||'')+'</p>'+(j.external?'<a class="archiveLink" target="_blank" rel="noopener" href="'+j.external+'">'+j.label+' ↗</a>':'');if(j.image)$('article img').onerror=function(){this.remove()};let similar=document.createElement('button');similar.className='cta';similar.id='similar';similar.innerHTML='Hasonló munkát tervezek '+arr;similar.onclick=()=>ask(j.cats.includes('Lakossági')?0:j.cats.length===1&&j.cats[0]==='Gyengeáram'?2:3,'Kiválasztott referencia – '+j.name+' ('+j.city+')');let copy=document.createElement('button');copy.className='minor';copy.textContent='Link másolása';copy.onclick=()=>shareJob(j,copy);let actions=document.createElement('div');actions.className='jobActions';actions.append(similar,copy);$('article').append(actions);$('#project').showModal();$('#project').scrollTop=0}
 let atlas,markers,refs=[],focusTown='',tag='',ready=false;
@@ -358,11 +358,19 @@ $('#demo').onclick=async()=>{
  let img=new Image(),svg=$('.blueprint svg').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','1200');svg.setAttribute('height','900');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
  try{await img.decode();let c=canvas(1200,900),g=c.getContext('2d'),pages=[];for(let i=1;i<=2;i++){g.fillStyle='#122536';g.fillRect(0,0,1200,900);g.drawImage(img,0,0);g.fillStyle='#fff';g.font='bold 34px Arial';g.fillText('MINTA · '+i+'. oldal',80,270);pages.push(await jpeg(c))}await load(new File([makePDF(pages)],'GVEST-minta.pdf',{type:'application/pdf'}))}catch{say('A minta megnyitása sikertelen.')}
 };
-async function bundle(contact,values){
+async function bundle(contact,values,simple=false){
  let output=[],c,g,y;
- const addPage=()=>{c=canvas(1240,1754);g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.fillStyle='#102232';g.fillRect(0,0,1240,175);g.font='bold 54px Arial';g.fillStyle='white';g.fillText('GVEST',70,106);g.font='28px Arial';g.fillText('Alaprajz · Ajánlatkérés',825,102);g.fillStyle='#ff682a';g.fillRect(70,132,110,6);y=250};
+ const addPage=()=>{c=canvas(1240,1754);g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.fillStyle='#102232';g.fillRect(0,0,1240,175);g.font='bold 54px Arial';g.fillStyle='white';g.fillText('GVEST',70,106);g.font='28px Arial';g.fillText(simple?'Ajánlatkérés':'Alaprajz · Ajánlatkérés',825,102);g.fillStyle='#ff682a';g.fillRect(70,132,110,6);y=250};
  const line=async(text,bold=false)=>{if(y>1660){output.push(await jpeg(c));addPage()}g.fillStyle='#102232';g.font=(bold?'bold ':'')+'31px Arial';g.fillText(text,70,y,1090);y+=46};
- addPage();await line('Tervlapok az eredeti fájlban – '+nums().join(', '),true);
+ addPage();
+ if(simple){
+ for(const [i,row] of values.split('\n').entries()){
+ let rest=row.trim();if(!rest){y+=15;continue}
+ while(rest){let n=Math.min(58,rest.length);if(rest.length>n&&rest.lastIndexOf(' ',n)>32)n=rest.lastIndexOf(' ',n);await line(rest.slice(0,n),i<5);rest=rest.slice(n).trim()}
+ }
+ output.push(await jpeg(c));c.width=1;return output
+ }
+ await line('Tervlapok az eredeti fájlban – '+nums().join(', '),true);
  if(contact){let d=values||new FormData(form);for(let [field,label] of [['client','Név'],['contact','E-mail'],['number','Telefon'],['place','Település'],['message','Megjegyzés']]){let value=d.get(field).trim().replace(/\s+/g,' ');if(!value)continue;let text=label+' – '+value;while(text.length){let n=Math.min(text.length,61);if(text.length>61&&text.lastIndexOf(' ',61)>35)n=text.lastIndexOf(' ',61);await line(text.slice(0,n));text=text.slice(n).trim()}}}
  y+=28;await line('Jelölések · '+pins.length+' db',true);for(let [i,p] of pins.entries())await line((i+1)+'.   '+p.name+'   /   '+p.page+'. oldal');
  output.push(await jpeg(c));c.width=1;
@@ -380,6 +388,27 @@ $('#revise').onclick=openOwn;
 delivery.oncancel=e=>{if(busy)e.preventDefault()};
 $('#finish').onclick=()=>delivery.close();
 delivery.onclose=()=>{if(posted){form.hidden=false;form.reset();$('#finish').hidden=true;posted=false;reset()}};
+const quick=$('#quote form'),qs=$('#qStatus'),send=$('#qSubmit');
+quick.onsubmit=async e=>{
+ e.preventDefault();if(send.disabled)return;
+ if(['qName','city','note'].some(id=>!document.getElementById(id).value.trim())){qs.textContent='Kérjük, töltsd ki a nevet, a települést és a feladatot.';return}
+ const snapshot=body(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
+ const fields=Array.from(quick.elements).filter(el=>!el.disabled);fields.forEach(el=>el.disabled=true);
+ qs.textContent='Beküldés folyamatban…';
+ try{
+ const fd=new FormData();fd.append('kind','quote');
+ for(const p of await bundle(false,snapshot,true))fd.append('page',new Blob([p.bytes],{type:'image/jpeg'}),'page.jpg');
+ const publicKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpdGl4dXhra2hudHRreWh0aGFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTU3MzIsImV4cCI6MjExMzM3MTczMn0.X5hI6QxrOKp8Q0OvShEQGpYp9l4WqKeX0tY7uKrOYKM';
+ let resp=await fetch('https://yitixuxkkhnttkyhthao.supabase.co/functions/v1/gvest-plan-inbox',{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey},body:fd,signal:controller.signal});
+ if(!resp.ok)throw Error(resp.status===413?'size':'transfer');
+ let reply=await resp.json();if(!reply.id)throw Error('transfer');
+ qs.textContent='Köszönjük! Megérkezett az ajánlatkérésed. Azonosító: '+reply.id;
+ if(snapshot===body()){for(const id of ['qName','qEmail','city','note','tel'])document.getElementById(id).value=''}
+ }catch{qs.textContent='Nem érkezett visszaigazolás. Másold ki az üzenetet, és írj az info@gvest.hu címre.'}
+ finally{clearTimeout(timer);fields.forEach(el=>el.disabled=false);if($('#quote').open)qs.focus()}
+};
+quick.addEventListener('input',()=>{if(!send.disabled)qs.textContent=''});
+$('#quote').addEventListener('close',()=>{if(!send.disabled)qs.textContent=''});
 form.onsubmit=async e=>{
  e.preventDefault();if(busy||posted||!doc)return;
  if(!form.elements.client.value.trim()||!form.elements.place.value.trim()){status.textContent='Add meg a neved és a települést.';return}
