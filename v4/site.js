@@ -30,27 +30,6 @@ form.onsubmit=async e=>{
  let resp=await fetch('https://yitixuxkkhnttkyhthao.supabase.co/functions/v1/gvest-plan-inbox',{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey},body:fd,signal:controller.signal});
  if(!resp.ok)throw Error(resp.status===413?'size':'transfer');
  let reply=await resp.json();if(!reply.id)throw Error('transfer');
- qs.textContent='Köszönjük! Megérkezett az ajánlatkérésed. Azonosító: '+reply.id;
- if(snapshot===body()){for(const id of ['qName','qEmail','city','note','tel'])document.getElementById(id).value=''}
- }catch{qs.textContent='Nem érkezett visszaigazolás. Másold ki az üzenetet, és írj az info@gvest.hu címre.'}
- finally{clearTimeout(timer);fields.forEach(el=>el.disabled=false);if($('#quote').open)qs.focus()}
-};
-quick.addEventListener('input',()=>{if(!send.disabled)qs.textContent=''});
-$('#quote').addEventListener('close',()=>{if(!send.disabled)qs.textContent=''});
-form.onsubmit=async e=>{
- e.preventDefault();if(busy||posted||!doc)return;
- if(!form.elements.client.value.trim()||!form.elements.place.value.trim()){status.textContent='Add meg a neved és a települést.';return}
- job(true);status.textContent='Összesítés és beküldés folyamatban…';let controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
- const controls=all('#delivery button,#delivery input,#delivery textarea');
- try{
- const pending=bundle(true,new FormData(form));controls.forEach(b=>b.disabled=true);
- const pages=await pending,fd=new FormData();fd.append('website',form.elements.website.value);
- if(pages.reduce((s,p)=>s+p.bytes.length,0)>5150000)throw Error('size');
- for(const p of pages)fd.append('page',new Blob([p.bytes],{type:'image/jpeg'}),'page.jpg');
- const publicKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpdGl4dXhra2hudHRreWh0aGFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTU3MzIsImV4cCI6MjExMzM3MTczMn0.X5hI6QxrOKp8Q0OvShEQGpYp9l4WqKeX0tY7uKrOYKM';
- let resp=await fetch('https://yitixuxkkhnttkyhthao.supabase.co/functions/v1/gvest-plan-inbox',{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey},body:fd,signal:controller.signal});
- if(!resp.ok)throw Error(resp.status===413?'size':'transfer');
- let reply=await resp.json();if(!reply.id)throw Error('transfer');
  form.reset();statusBox.textContent='Köszönjük! Az ajánlatkérés megérkezett. Azonosító: '+reply.id;
  }catch{statusBox.textContent='Nem érkezett visszaigazolás. Kérjük, írjon az info@gvest.hu címre vagy hívjon minket.'}
  finally{clearTimeout(timer);form.querySelector('fieldset').disabled=false;submit.disabled=false;statusBox.focus()}
