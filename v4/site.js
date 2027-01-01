@@ -1,6 +1,5 @@
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
-const menu=$('#nav');$('#toggle').onclick=()=>{let on=menu.classList.toggle('open');$('#toggle').setAttribute('aria-expanded',String(on))};
-menu.onclick=()=>{menu.classList.remove('open');$('#toggle').setAttribute('aria-expanded','false')};
+const menu=$('#nav');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.onclick()});
 let active=0,photos=all('.hero figure');
 function change(n){active=(n+photos.length)%photos.length;photos.forEach((f,i)=>{f.classList.toggle('show',i===active);f.setAttribute('aria-hidden',String(i!==active))});$('#counter').textContent='0'+(active+1)+' / 03';$('#caption').textContent=photos[active].querySelector('img').alt;$('#line').style.width=(active+1)*100/3+'%'}
@@ -85,3 +84,35 @@ form.onsubmit=async e=>{
 };
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:0.02});all('.reveal').forEach(el=>{el.classList.add('watch');o.observe(el)})}
+
+const toggleMenu=$('#toggle');
+function closeNav(){menu.classList.remove('open');toggleMenu.setAttribute('aria-expanded','false');toggleMenu.textContent='Menü'}
+toggleMenu.onclick=()=>{if(menu.classList.contains('open'))return closeNav();menu.classList.add('open');toggleMenu.setAttribute('aria-expanded','true');toggleMenu.textContent='Bezárás'};
+menu.onclick=closeNav;
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeNav()});
+const projectView=$('.project-view'),pager=$('.project-pager');
+if(projectView&&pager){
+ const choices=all('.refbtn'),available=()=>choices.filter(b=>!b.hidden);
+ function updatePager(){
+  const group=available(),idx=group.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+  pager.hidden=group.length<2;
+  pager.querySelector('span').textContent=(idx+1)+' / '+group.length;
+ }
+ choices.forEach(b=>b.addEventListener('click',e=>{
+  updatePager();
+  if(e.isTrusted&&matchMedia('(max-width:980px)').matches)projectView.scrollIntoView({block:'start'});
+ }));
+ pager.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+  const group=available(),idx=group.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+  if(group.length)group[(idx+(i?1:-1)+group.length)%group.length].click()
+ });
+ updatePager()
+}
+if(attachmentInput&&attachmentList){
+ const clear=document.createElement('button');
+ clear.type='button';clear.className='clear-files';clear.textContent='Mellékletek eltávolítása';clear.hidden=true;
+ attachmentList.after(clear);
+ attachmentInput.addEventListener('change',()=>{clear.hidden=attachmentInput.files.length===0});
+ clear.onclick=()=>{attachmentInput.value='';attachmentInput.dispatchEvent(new Event('change'));statusBox.textContent='';(picker||attachmentInput).focus()};
+ form.addEventListener('reset',()=>{clear.hidden=true});
+}
