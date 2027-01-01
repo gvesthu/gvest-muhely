@@ -11,7 +11,10 @@ all('.refbtn').forEach((b,i)=>b.onclick=()=>{all('.refbtn').forEach(t=>t.setAttr
 all('.service').forEach(el=>el.ontoggle=()=>{if(el.open)all('.service').forEach(d=>{if(el!==d)d.open=false})});
 if($('#print'))$('#print').onclick=()=>window.print();
 const form=$('#request'),statusBox=$('#status'),submit=$('#submit');
-all('[data-topic]').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.topic;statusBox.textContent=''});
+all('[data-topic]').forEach(b=>b.onclick=()=>{const t=$('#topic');if([...t.options].some(o=>o.value===b.dataset.topic))t.value=b.dataset.topic;if(b.dataset.sector&&form.elements.namedItem('sector'))form.elements.namedItem('sector').value=b.dataset.sector;statusBox.textContent=''});
+function openTarget(){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}let target=document.getElementById(id);if(target?.matches('details.service'))target.open=true}
+window.addEventListener('hashchange',openTarget);openTarget();
+all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{let target=document.getElementById(a.hash.slice(1));if(target?.matches('details.service'))target.open=true}));;
 form.addEventListener('input',()=>{if(!submit.disabled)statusBox.textContent=''});
 form.onsubmit=async e=>{
  e.preventDefault();if(submit.disabled)return;
@@ -22,7 +25,7 @@ form.onsubmit=async e=>{
  try{
  let y,c,g;function page(){c=document.createElement('canvas');c.width=1240;c.height=1754;g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,1240,1754);g.fillStyle='#102331';g.fillRect(0,0,1240,160);g.fillStyle='white';g.font='bold 43px Arial';g.fillText(document.body.dataset.brand+'   /   Ajánlatkérés',65,100);y=245}
  async function sendPage(){let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));if(!blob)throw Error();fd.append('page',blob,'page.jpg')}
- page();for(let [k,label] of [['topic','Munkarész'],['company','Cég'],['client','Kapcsolattartó'],['email','E-mail'],['tel','Telefon'],['place','Település'],['message','Feladat és határidő']]){
+ page();for(let [k,label] of [['topic','Munkarész'],['company','Cég'],['client','Kapcsolattartó'],['email','E-mail'],['tel','Telefon'],['place','Település'],['quote_deadline','Ajánlatadási határidő'],['start_date','Tervezett kezdés'],['sector','Telephely típusa'],['annual_kwh','Éves fogyasztás (kWh)'],['load_profile','Fogyasztási időszak'],['inverter','Meglévő inverter'],['existing_kwp','Meglévő napelem (kWp)'],['backup','Áramszüneti ellátási igény'],['building_type','Épület típusa'],['build_stage','Építési szakasz'],['floor_area','Alapterület (m²)'],['message','Feladat és határidő']]){
  let v=d.get(k)?.trim();if(!v)continue;
  for(let line of (label+' – '+v).split(/\n+/)){let t=line.trim();while(t){if(y>1660){await sendPage();page()}g.font='32px Arial';g.fillStyle='#122536';let n=Math.min(62,t.length);if(t.length>n&&t.lastIndexOf(' ',n)>32)n=t.lastIndexOf(' ',n);g.fillText(t.slice(0,n),65,y,1100);y+=46;t=t.slice(n).trim()}}y+=14}
  await sendPage();
